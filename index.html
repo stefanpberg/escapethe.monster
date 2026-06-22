@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#e9e0cc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Escape">
+<title>Escape the Monster — Free Daily Maze Game</title>
+<meta name="description" content="A free daily maze game. Slip out of the monster's lair before it catches you — one new, guaranteed-solvable puzzle every day. No download, plays in your browser.">
+<link rel="canonical" href="https://escapethe.monster/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Crect%20width='48'%20height='48'%20rx='11'%20fill='%23e9e0cc'/%3E%3Cpolygon%20points='38.2,24.0%2033.7,28.7%2031.9,33.9%2027.8,40.6%2020.2,40.6%2016.1,33.9%2014.3,28.7%209.8,24.0%208.1,16.3%2014.2,11.7%2021.5,12.9%2026.5,12.9%2033.8,11.7%2039.9,16.3%2038.2,24.0'%20fill='%23a6342b'/%3E%3Ccircle%20cx='18.4'%20cy='21.2'%20r='4.2'%20fill='%23ece5d6'/%3E%3Ccircle%20cx='29.6'%20cy='21.2'%20r='4.2'%20fill='%23ece5d6'/%3E%3Ccircle%20cx='18.4'%20cy='21.9'%20r='2.1'%20fill='%231c1914'/%3E%3Ccircle%20cx='29.6'%20cy='21.9'%20r='2.1'%20fill='%231c1914'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Escape the Monster">
+<meta property="og:title" content="Escape the Monster — Free Daily Maze Game">
+<meta property="og:description" content="Outrun the monster through a new maze every day. Free, no download, plays in your browser.">
+<meta property="og:url" content="https://escapethe.monster/">
+<meta property="og:image" content="https://escapethe.monster/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Escape the Monster — Free Daily Maze Game">
+<meta name="twitter:description" content="Outrun the monster through a new maze every day. Free, plays in your browser.">
+<meta name="twitter:image" content="https://escapethe.monster/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Escape the Monster",
+      "url": "https://escapethe.monster/",
+      "description": "A free daily maze game where you escape a monster's lair before it catches you. One new, guaranteed-solvable puzzle every day, playable in any browser with no download.",
+      "genre": ["Puzzle", "Maze", "Daily puzzle"],
+      "gamePlatform": ["Web browser", "iOS", "Android"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any (web browser)",
+      "playMode": "SinglePlayer",
+      "inLanguage": "en",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Escape the Monster free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Escape the Monster is completely free and plays in your browser with no download or sign-up." } },
+        { "@type": "Question", "name": "How do you play Escape the Monster?", "acceptedAnswer": { "@type": "Answer", "text": "Find the single gap in the outer wall and reach it before the monster catches you. In the Daily, the monster moves only when you move, so you can plan each step. Move with arrow keys / WASD on desktop or swipe / d-pad on mobile." } },
+        { "@type": "Question", "name": "Is there a new maze every day?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each day there is one new shared maze for everyone, guaranteed to be escapable. Get out in as few moves as you can to earn gold, and build a daily streak." } },
+        { "@type": "Question", "name": "What is the difference between Daily and Arcade?", "acceptedAnswer": { "@type": "Answer", "text": "Daily is STALK mode, scored by efficiency with monsters that move when you do. Arcade is RUN FOR YOUR LIFE, scored by time with monsters that never stop chasing." } },
+        { "@type": "Question", "name": "Who are the different monsters?", "acceptedAnswer": { "@type": "Answer", "text": "The Beast, Goblin, Ogre, and Phantom each have a unique appearance and hunting pattern. To learn more about the monsters and other game elements, visit the Tutorial." } }
+      ]
+    },
+    { "@type": "WebSite", "name": "Escape the Monster", "url": "https://escapethe.monster/" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e9e0cc; --paper-edge:#ddd2b8;
+    --ink:#1f1c17; --ink-soft:#5a5448; --rule:#a9bcc4;
+    --monster:#a6342b; --you:#2c4a6e; --exit:#3c6b4a;
+    --treasure:#46bcd6; --mask:#8159c4; --tunnel:#7d5bbe; --tnt:#cf5223;
+    --gold:#c9a227; --silver:#9a9a9a; --bronze:#a9743f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:24px 24px;background-blend-mode:multiply;
+    color:var(--ink);font-family:"Spline Sans",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;min-height:100%;
+    padding:24px max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  }
+  .sheet{
+    width:100%;max-width:760px;background:var(--paper);
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:24px 24px;background-blend-mode:multiply;
+    border:1px solid var(--paper-edge);
+    box-shadow:0 1px 0 #fff8 inset,0 14px 30px -18px #0007,0 2px 6px -2px #0004;
+    padding:24px 22px 28px;position:relative;
+  }
+  /* vertical play area: maze on top, D-pad beneath, fixed so it never jumps */
+  .playzone{display:flex;flex-direction:column;align-items:center;}
+  .stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;}
+  .masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+  .title{font-family:"Special Elite",monospace;font-size:clamp(22px,5.4vw,36px);line-height:0.95;letter-spacing:0.5px;margin:0;}
+  .titleLink{color:inherit;text-decoration:none;}
+  .titleLink:hover{color:var(--monster);}
+  .tagline{text-align:center;color:var(--ink-soft);font-size:13px;margin:3px 0 0;}
+  .about{width:100%;max-width:760px;margin:22px auto 0;padding:16px 18px;background:var(--paper);border:1px solid var(--paper-edge);border-radius:9px;box-shadow:0 6px 20px -6px rgba(31,28,23,0.22);font-size:12.5px;line-height:1.55;color:var(--ink-soft);}
+  .a2hs{display:none;position:fixed;inset:0;background:rgba(26,24,20,0.72);z-index:60;align-items:center;justify-content:center;padding:22px;}
+  .a2hs.open{display:flex;}
+  .a2hsCard{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:0 18px 50px -12px #000a;max-width:340px;width:100%;padding:22px 20px;text-align:center;}
+  .a2hsClose{position:absolute;top:6px;right:10px;background:none;border:none;font-size:24px;line-height:1;color:var(--ink-soft);cursor:pointer;}
+  .a2hsCard h3{font-family:"Special Elite",monospace;font-weight:400;margin:6px 0 8px;color:var(--ink);}
+  .a2hsCard p{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .a2hsCard .shareGlyph{display:inline-flex;vertical-align:-4px;margin:0 2px;}
+  .a2hsIcon{width:54px;height:54px;margin:0 auto 4px;}
+  .about h2{font-family:"Special Elite",monospace;font-weight:400;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px;}
+  .about h3{font-size:12.5px;color:var(--ink);margin:12px 0 2px;}
+  .about p{margin:5px 0;}
+  .about .byline{margin-top:10px;font-family:"Special Elite",monospace;letter-spacing:1px;font-size:11.5px;color:var(--ink-soft);}
+  .about .byline a{color:var(--monster);text-decoration:none;border-bottom:1px solid var(--monster);}
+  .about summary{cursor:pointer;color:var(--ink);margin-top:10px;}
+  .title small{display:block;font-size:0.40em;letter-spacing:2.5px;color:var(--ink-soft);margin-bottom:5px;}
+  .url{font-family:"Special Elite",monospace;font-size:12.5px;color:var(--monster);border:2px solid var(--monster);border-radius:3px;padding:4px 7px;transform:rotate(-3deg);white-space:nowrap;opacity:0.9;}
+  .caption{font-family:"Special Elite",monospace;font-size:12px;color:var(--ink-soft);margin:10px 2px 0;letter-spacing:1px;}
+  .caption b{color:var(--ink);font-weight:400;}
+  .caption .evt{color:var(--monster);}
+  .caption .mon{color:var(--you);}
+  .caption .diff{color:var(--monster);letter-spacing:1px;}
+  .season{color:var(--ink-soft);}
+
+  .tracks{display:flex;gap:0;margin:14px 0 2px;border:2px solid var(--ink);border-radius:4px;width:max-content;overflow:hidden;box-shadow:2px 2px 0 var(--ink);}
+  .tabs{display:flex;gap:0;margin:16px auto 4px;border:2px solid var(--ink);border-radius:4px;width:max-content;overflow:hidden;box-shadow:2px 2px 0 var(--ink);}
+  .tab{font-family:"Special Elite",monospace;font-size:14px;letter-spacing:1px;border:none;border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink-soft);padding:8px 22px;cursor:pointer;}
+  .tab:hover{transform:none;box-shadow:none;background:rgba(255,255,255,0.45);}
+  .tab.on{background:var(--ink);color:var(--paper);}
+  .tab+.tab{border-left:2px solid var(--ink);}
+  @media (max-width:520px){
+    .tabs{width:100%;max-width:430px;}
+    .tab{flex:1 1 0;min-width:0;padding:8px 4px;font-size:11px;letter-spacing:0.3px;text-align:center;}
+  }
+  .trk{font-family:"Special Elite",monospace;font-size:13px;border:none;border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink-soft);padding:7px 16px;cursor:pointer;}
+  .trk:hover{transform:none;box-shadow:none;background:rgba(255,255,255,0.35);}
+  .trk.on{background:var(--ink);color:var(--paper);}
+  .trk+.trk{border-left:2px solid var(--ink);}
+
+  .custom{display:none;margin-top:12px;border:2px solid var(--ink);border-radius:4px;background:rgba(241,234,216,0.6);padding:12px 14px;}
+  .advanced{margin-top:6px;border-top:1px dashed var(--rule);padding-top:4px;}
+  .advanced summary{font-family:"Special Elite",monospace;font-size:12px;color:var(--ink-soft);cursor:pointer;list-style:revert;padding:4px 0;}
+  .advanced summary:hover{color:var(--monster);}
+  .custom.open{display:block;}
+  .customRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0;font-family:"Special Elite",monospace;font-size:13px;color:var(--ink-soft);}
+  .customRow input[type=range]{flex:1;min-width:120px;accent-color:var(--monster);}
+  .customRow b{color:var(--ink);min-width:24px;}
+  .customRow.specials label{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-size:12.5px;}
+  .customRow select{font-family:"Special Elite",monospace;font-size:12.5px;border:2px solid var(--ink-soft);border-radius:3px;padding:4px 6px;background:var(--paper);color:var(--ink);}
+  .customRow #cPlay{padding:6px 16px;}
+  .customRow .preset{font-family:"Special Elite",monospace;font-size:12px;padding:5px 10px;border:2px solid var(--ink-soft);border-radius:3px;background:var(--paper);color:var(--ink);cursor:pointer;}
+  .customRow .preset:hover{border-color:var(--monster);color:var(--monster);}
+  .diffbadge{margin-top:5px;font-family:"Special Elite",monospace;font-size:11.5px;letter-spacing:1.5px;color:var(--monster);text-transform:uppercase;}
+
+  .archTracks{display:inline-flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;margin:0 8px 0 auto;}
+  .atrk{font-family:"Special Elite",monospace;font-size:11px;border:none;border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink-soft);padding:3px 10px;cursor:pointer;}
+  .atrk:hover{transform:none;box-shadow:none;background:rgba(255,255,255,0.4);}
+  .atrk.on{background:var(--ink);color:var(--paper);}
+  .atrk+.atrk{border-left:1.5px solid var(--ink);}
+  .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-family:"Special Elite",monospace;font-size:14px;color:var(--ink-soft);margin:8px 0 6px;font-variant-numeric:tabular-nums;}
+  .readout>span{border:1.5px solid var(--paper-edge);border-radius:3px;padding:5px 10px;background:rgba(255,255,255,0.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+  .readout b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;}
+  @media (max-width:520px){ .readout{grid-template-columns:repeat(2,1fr);} }
+  .readout.leisure{grid-template-columns:repeat(2,1fr);}
+  .effects{font-family:"Special Elite",monospace;font-size:12.5px;color:var(--ink-soft);min-height:18px;margin:0 2px 8px;letter-spacing:0.5px;}
+  canvas{display:block;margin:0 auto;max-width:100%;height:auto;border:2px solid var(--ink);background:#f1ead8;touch-action:none;}
+  canvas:focus{outline:3px solid var(--you);outline-offset:2px;}
+  .verdict{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;}
+  .verdict.show{display:flex;}
+  .verdict span{font-family:"Special Elite",monospace;font-size:clamp(30px,9vw,60px);letter-spacing:4px;padding:6px 22px;border:5px solid currentColor;border-radius:6px;transform:rotate(-9deg);background:rgba(233,224,204,0.82);animation:stamp .28s cubic-bezier(.2,1.4,.4,1) both;}
+  .verdict.caught span{color:var(--monster);}
+  .verdict.escaped span{color:var(--exit);}
+  .verdict small{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);max-width:90%;text-align:center;font-family:"Special Elite",monospace;font-size:clamp(12px,3.2vw,17px);letter-spacing:1.5px;background:rgba(233,224,204,0.92);padding:3px 12px;border-radius:3px;}
+  @keyframes stamp{from{transform:rotate(-9deg) scale(2.2);opacity:0;}to{transform:rotate(-9deg) scale(1);opacity:1;}}
+  @media (prefers-reduced-motion:reduce){.verdict span{animation:none;}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px;}
+  button{font-family:"Special Elite",monospace;font-size:14px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:3px;padding:8px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .05s ease,box-shadow .05s ease;}
+  button:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink);}
+  button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
+  button:focus-visible{outline:3px solid var(--you);outline-offset:2px;}
+  button.ghost{box-shadow:none;border-color:var(--ink-soft);color:var(--ink-soft);}
+  button.ghost:hover{transform:none;}
+  button.share{border-color:var(--exit);color:var(--exit);box-shadow:2px 2px 0 var(--exit);display:none;}
+
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px;}
+  .stat{font-family:"Special Elite",monospace;font-size:12px;color:var(--ink-soft);border:1.5px solid var(--paper-edge);border-radius:3px;padding:5px 9px;background:rgba(255,255,255,0.25);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .mdot{font-style:normal;font-size:11px;vertical-align:middle;}
+  .stat b{color:var(--ink);font-weight:400;font-size:15px;}
+  .stat.today.done{color:var(--exit);border-color:var(--exit);}
+
+  .archive{display:none;margin-top:14px;border:2px solid var(--ink);border-radius:4px;background:rgba(241,234,216,0.6);}
+  .archive.open{display:block;}
+  .archiveHead{display:flex;justify-content:space-between;align-items:center;font-family:"Special Elite",monospace;font-size:13px;letter-spacing:1px;padding:9px 11px;border-bottom:2px solid var(--ink);}
+  .archiveHead button{padding:3px 9px;font-size:12px;box-shadow:1px 1px 0 var(--ink);}
+  .archiveList{max-height:300px;overflow-y:auto;}
+  .arow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:none;border-bottom:1px solid var(--paper-edge);border-radius:0;background:transparent;box-shadow:none;padding:9px 12px;font-size:13px;color:var(--ink-soft);}
+  .arow:hover{transform:none;box-shadow:none;background:rgba(255,255,255,0.4);}
+  .arow .l{font-family:"Spline Sans",sans-serif;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .arow em{font-family:"Special Elite",monospace;font-size:11.5px;font-style:normal;color:var(--ink-soft);white-space:nowrap;}
+  .arow.ok .l{color:var(--ink);} .arow.ok em{color:var(--exit);}
+  .arow.today em{color:var(--monster);}
+  .tag{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.5px;color:var(--monster);border:1px solid var(--monster);border-radius:3px;padding:1px 5px;opacity:.85;}
+
+  .dpad{display:none;grid-template-columns:repeat(3,var(--db));grid-template-rows:repeat(3,var(--db));gap:8px;justify-content:center;margin:16px auto 2px;--db:clamp(62px,20vw,82px);touch-action:none;}
+  .dpad button{width:var(--db);height:var(--db);padding:0;font-size:24px;color:var(--paper);background:var(--ink);border:2px solid var(--ink);border-radius:13px;box-shadow:0 4px 0 #0007,inset 0 2px 0 #fff2;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .04s,box-shadow .04s;}
+  .dpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0007,inset 0 2px 0 #fff2;}
+  .dpad .up{grid-area:1/2;} .dpad .left{grid-area:2/1;} .dpad .right{grid-area:2/3;} .dpad .down{grid-area:3/2;}
+  @media (hover:none) and (pointer:coarse){ .dpad{display:grid;} }
+
+  .hint{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.55;}
+  /* shadowbox so the lower copy reads cleanly over the graph-paper grid */
+  .copypanel{margin:16px 0 0;padding:13px 15px;background:var(--paper);border:1px solid var(--paper-edge);border-radius:9px;box-shadow:0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 20px -6px rgba(31,28,23,0.22);}
+  @media (max-width:600px){ .tagline .more{display:none;} }
+  .hint kbd{font-family:"Special Elite",monospace;border:1px solid var(--ink-soft);border-bottom-width:2px;border-radius:3px;padding:1px 5px;font-size:12px;color:var(--ink);}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink-soft);}
+  .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px;}
+  .explainer{display:none;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .explainer h4{font-family:"Special Elite",monospace;font-weight:400;letter-spacing:1px;font-size:12px;color:var(--ink-soft);text-transform:uppercase;margin:16px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:3px;}
+  .explainer p{margin:6px 0;}
+  .explainer .hunters{display:grid;gap:7px;margin:8px 0;}
+  .explainer .hunter{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;}
+  .explainer .hunter b{color:var(--ink);}
+  .explainer .pip{width:15px;height:15px;border-radius:50%;background:var(--monster);margin-top:3px;display:inline-block;flex:0 0 auto;}
+  .explainer kbd{font-family:"Special Elite",monospace;font-size:11px;border:1px solid var(--ink-soft);border-radius:4px;padding:0 4px;}
+  .install{margin-top:14px;text-align:center;}
+  .installBtn{display:none;font-family:"Special Elite",monospace;font-size:12.5px;letter-spacing:0.5px;color:var(--ink);background:var(--paper-edge);border:1px solid var(--ink-soft);border-radius:8px;padding:7px 14px;cursor:pointer;}
+  .installBtn:active{transform:translateY(1px);}
+  .sharebox{display:none;margin-top:10px;width:100%;font-family:"Special Elite",monospace;font-size:12px;color:var(--ink);background:#f1ead8;border:2px dashed var(--ink-soft);border-radius:3px;padding:8px;white-space:pre-wrap;}
+  .shareOverlay{display:none;position:fixed;inset:0;background:rgba(26,24,20,0.8);z-index:50;align-items:center;justify-content:center;padding:18px;}
+  .shareOverlay.open{display:flex;}
+  .shareModal{background:var(--paper);border:2px solid var(--ink);border-radius:6px;box-shadow:0 18px 50px -12px #000a;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px;text-align:center;}
+  .shareModal img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;display:block;margin:0 auto;}
+  .shareHelp{font-size:12px;color:var(--ink-soft);margin:8px 0 4px;}
+  #shareText{font-size:12px;white-space:pre-wrap;text-align:left;background:rgba(255,255,255,0.4);border:1px solid var(--rule);border-radius:4px;padding:8px;margin:8px 0;}
+  .shareActions{display:flex;gap:8px;justify-content:center;}
+  .flash{color:var(--exit);font-family:"Special Elite",monospace;font-size:12px;margin-left:6px;opacity:0;transition:opacity .2s;}
+  .flash.on{opacity:1;}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1378800625451470"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <h1 class="title"><a href="/" class="titleLink">ESCAPE THE&nbsp;MONSTER</a></h1>
+      <div class="url">escapethe.monster</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="daily">Daily</button>
+      <button class="tab" data-tab="arcade">Arcade</button>
+      <button class="tab" data-tab="tutorial">Tutorial</button>
+      <button class="tab" data-tab="leisure">Disco</button>
+    </div>
+
+    <p class="caption" id="caption">TODAY'S LABYRINTH</p>
+
+    <div class="readout" id="readout">
+      <span id="movesPill">MOVES&nbsp;<b id="moves">0</b></span>
+      <span id="timePill">TIME&nbsp;<b id="time">0:00</b></span>
+      <span><span id="parLabel">TARGET</span>&nbsp;<b id="par">0:00</b></span>
+      <span>STATUS&nbsp;<b id="status">ready</b></span>
+    </div>
+    <div class="effects" id="effects"></div>
+
+    <div class="playzone">
+      <div class="stage">
+        <canvas id="maze" width="660" height="660" tabindex="0"
+          aria-label="Maze. Reach the gap in the outer wall before the monster catches you. Move with arrow keys, W A S D, swipe, or the on-screen pad."></canvas>
+        <div class="verdict" id="verdict"><span id="verdictText"></span><small id="medal"></small></div>
+      </div>
+      <div class="dpad" id="dpad">
+        <button class="up"    aria-label="Up">▲</button>
+        <button class="left"  aria-label="Left">◀</button>
+        <button class="right" aria-label="Right">▶</button>
+        <button class="down"  aria-label="Down">▼</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="replay">Restart attempt</button>
+      <button id="todayBtn" class="ghost" style="display:none">Today</button>
+      <button id="random" class="ghost">New random</button>
+      <button id="customBtn" class="ghost">Custom</button>
+      <button id="archiveBtn" class="ghost">Past puzzles</button>
+      <button id="share" class="share">Share result</button>
+      <button id="linkBtn" class="ghost" style="display:none">Copy link</button>
+      <button id="trailBtn" class="ghost">Trail: off</button>
+      <span id="flash" class="flash"></span>
+    </div>
+
+    <div class="custom" id="custom">
+      <div class="customRow" id="presetRow"><span>Preset</span>
+        <button class="preset" data-tier="easy">Easy</button>
+        <button class="preset" data-tier="medium">Medium</button>
+        <button class="preset" data-tier="hard">Hard</button>
+        <button class="preset" data-tier="brutal">Brutal</button>
+      </div>
+      <div class="customRow"><span>Size</span><input id="cSize" type="range" min="10" max="24" value="15"><b id="cSizeVal">20×15</b></div>
+      <div class="customRow" id="monsterRow"><span>Monster</span>
+        <select id="cKind"><option value="auto">Surprise me</option><option value="none">No monster (peaceful)</option><option value="beast">Beast</option><option value="goblin">Goblin</option><option value="ogre">Ogre</option><option value="phantom">Phantom</option></select>
+        <b id="cDiff" style="color:var(--monster);margin-left:auto">—</b>
+      </div>
+      <details class="advanced" id="advancedRow">
+        <summary>Advanced</summary>
+        <div class="customRow specials">
+          <label><input type="checkbox" id="c_trap"> trap</label>
+          <label><input type="checkbox" id="c_infestation"> infestation</label>
+          <label><input type="checkbox" id="c_treasure"> treasure</label>
+          <label><input type="checkbox" id="c_shift"> evershifting</label>
+          <label><input type="checkbox" id="c_torch"> torch</label>
+        </div>
+        <div class="customRow specials">
+          <label><input type="checkbox" id="c_mask"> mask</label>
+          <label><input type="checkbox" id="c_shovel"> shovel</label>
+          <label><input type="checkbox" id="c_tnt"> TNT</label>
+        </div>
+      </details>
+      <div class="customRow" id="actionRow" style="justify-content:flex-end">
+        <button id="cPlay">Play</button><button id="cPaint" style="display:none" title="Disco — no monster, dance every cell">Boogie</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <span class="stat"><b id="stStreak">0</b> day streak</span>
+      <span class="stat"><b id="stBest">0</b> best streak</span>
+      <span class="stat" id="stMedals" title="gold / silver / bronze escapes"></span>
+      <span class="stat today" id="stToday">Today: not yet</span>
+    </div>
+
+    <div class="archive" id="archive">
+      <div class="archiveHead"><span id="archiveTitle">PAST DAILIES</span><button id="archiveClose">close</button></div>
+      <div class="archiveList" id="archiveList"></div>
+    </div>
+
+    <pre class="sharebox" id="sharebox"></pre>
+
+    <div class="shareOverlay" id="shareOverlay">
+      <div class="shareModal">
+        <img id="shareImg" alt="Your result card"/>
+        <p class="shareHelp">Long-press or right-click the card to copy or save it.</p>
+        <pre id="shareText"></pre>
+        <div class="shareActions">
+          <button id="shareCopyText" class="ghost">Copy text</button>
+          <button id="shareCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="copypanel" id="copypanel">
+      <p class="hint" id="hint"></p>
+      <div class="legend" id="legend">
+        <span><i style="background:var(--you)"></i>You</span>
+        <span><i style="background:var(--monster)"></i>Monster</span>
+        <span><i style="background:var(--exit)"></i>Escape</span>
+        <span><i style="background:var(--treasure)"></i>Treasure</span>
+        <span><i style="background:var(--mask)"></i>Mask</span>
+        <span><i style="background:#9aa0a6"></i>Shovel</span>
+        <span><i style="background:#15120e"></i>Tunnel</span>
+        <span><i style="background:var(--tnt)"></i>TNT</span>
+      </div>
+      <div class="explainer" id="explainer"></div>
+    </div>
+    <div class="install" id="installRow"><button id="installBtn" class="installBtn">＋ Add to home screen</button></div>
+
+    <div class="a2hs" id="a2hsModal">
+      <div class="a2hsCard">
+        <button class="a2hsClose" id="a2hsClose" aria-label="Close">×</button>
+        <div class="a2hsIcon" id="a2hsIcon"></div>
+        <h3 id="a2hsTitle">Add to Home Screen</h3>
+        <p id="a2hsBody"></p>
+      </div>
+    </div>
+
+    <footer class="about">
+      <h2>About Escape the Monster</h2>
+      <p>Escape the Monster is a free daily maze game you play right in your browser. Each day brings a new puzzle to solve in order to escape the monster's lair before it catches you, in as few moves as you can. Want even more of a challenge? Arcade mode pits you against monsters that never stop, on an endless supply of fresh mazes.</p>
+      <p class="byline">CREATED BY <a href="https://stefanpberg.com" target="_blank" rel="author noopener">STEFAN BERG</a></p>
+      <details>
+        <summary>How to play &amp; FAQ</summary>
+        <h3>How do you play?</h3>
+        <p>Find the single gap in the outer wall and reach it before the monster catches you. In the Daily, the monster moves only when you move, so you can plan each step. Move with arrow keys / WASD on desktop or swipe / d-pad on mobile.</p>
+        <h3>What's the difference between Daily and Arcade?</h3>
+        <p>Daily is STALK mode – scored by efficiency with monsters that move when you do. Arcade is RUN FOR YOUR LIFE – scored by time with monsters that never stop chasing.</p>
+        <h3>Who are the different monsters?</h3>
+        <p>The Beast, Goblin, Ogre, and Phantom each have a unique appearance and hunting pattern. To learn more about the monsters and other game elements, visit the Tutorial.</p>
+      </details>
+    </footer>
+  </main>
+
+<script>
+/* ============================================================
+   ESCAPE THE MONSTER  ·  escapethe.monster
+   ============================================================ */
+const LAUNCH=new Date(2026,5,10);   // first issue: June 10, 2026
+let COLS=21, ROWS=21; const ASPECT=4/3;   // landscape: cols = round(rows*ASPECT)
+let cells, player, monsters=[], exitCell, trapExit=null, treasure=null, pickups=[], trail=[], caughtAt=null;
+let showTrail=(function(){try{return rawGet("etm.trail")==="1";}catch(e){return false;}})();   // breadcrumb trail: off by default (it makes navigation easy)
+let ev={}, optimal=1, medalPar=1, parSecs=1, hasTreasure=false, threat=99, speedScale=1.0, dailyDifficulty=0;
+let freezeUntil=0, sprintUntil=0, glueUntil=0, masks=0, portalCD=null;
+let state="ready", moves=0, startTime=0, timerId=null, monsterTimer=null, shiftTimer=null, shiftRng=null;
+let started=false;   // false until the first move — the maze stays fogged so you can't pre-plan the whole route
+let lockstep=false, monRng=null, moveCount=0, trapBonus=0, headStart=0, currentSkin="default";   // lockstep = turn-based Daily puzzle
+let painted=null, paintTotal=0;   // Leisure: paint-the-floor coverage
+function mrand(){ return (lockstep && monRng) ? monRng() : Math.random(); }   // seeded in lockstep for fair, identical dailies
+let currentMode="daily", currentDate=null, currentIssue=1, lastResult=null, archiveOpen=false;
+let currentTrack="daily", currentConfig=null, archiveTrack="daily", currentTab="daily", customFor="escape";
+let lastDir=[0,0];   // player's last move direction, used by the Stalker
+let caughtBy="goblin", currentSeed=0;
+
+/* ---- date + seed helpers ---- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function dateKey(off=0){const d=new Date();d.setDate(d.getDate()+off);return keyOfDate(d);}
+function keyOfDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseKey(k){const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d);}
+function seedForDate(k){const[y,m,d]=k.split("-").map(Number);return y*10000+m*100+d;}
+function seedFor(track,k){const b=seedForDate(k);return track==="special"?((b^0x9E3779B9)>>>0):b;}
+function issueForDate(d){return Math.max(1,Math.floor((d-LAUNCH)/86400000)+1);}
+function fmtTime(s){return s==null?"—":Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function fmtDateShort(d){return d.toLocaleDateString(undefined,{month:"short",day:"2-digit"});}
+
+/* ---- events as stackable flags ----
+   Sunday  = always giant, often + a special (skewed to infestation), giant only ever on Sunday.
+   Wednesday = always one non-giant event.
+   Other days = rare single non-giant event.
+   torch+treasure is injected only very rarely onto torch days.                        */
+const ALL_EVENTS=["trap","infestation","shift","torch","treasure"];   // 'giant' is just size now, not a tag
+const EVENT_LABEL={trap:"TRAP",infestation:"INFESTATION",shift:"EVERSHIFTING",torch:"TORCH",treasure:"FIND THE TREASURE"};
+const EVENT_TAG={trap:"trap",infestation:"infestation",shift:"evershifting",torch:"torch",treasure:"treasure"};
+const THIRD_MONSTER_CHANCE=0.10;
+const DAILY_GRACE=2;   // Daily: the hunter slumbers for your first 2 moves — breathing room out of the lair (par stays a valid upper bound, so gold is still earned by efficient routing)
+const MONSTER_DIFF={beast:0,goblin:6,ogre:12,phantom:20};   // easiest -> hardest
+function emptyFlags(){return {giant:false,trap:false,infestation:false,shift:false,torch:false,treasure:false};}
+function wpick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function activeEvents(f){return ALL_EVENTS.filter(e=>f[e]);}
+// Weekday ramp as weighted tiers: Mon/Tue Easy · Wed/Thu Medium · Fri/Sat Hard · Sun Brutal.
+// (slight rise inside each pair so paired days aren't identical). wd: 0=Sun … 6=Sat.
+const WK_TIER={1:0.12, 2:0.22, 3:0.42, 4:0.52, 5:0.72, 6:0.82, 0:1.0};
+function wkHardness(wd){return wd==null?0.45:WK_TIER[wd];}
+function dailyBand(wd){ const h=(wd==null)?0.45:WK_TIER[wd]; return h>=1?"BRUTAL":h>=0.7?"HARD":h>=0.4?"MEDIUM":"EASY"; }
+// Player-piece holiday skins. Daily/arcade pick automatically on the day; custom can force one to preview.
+const PLAYER_SKINS=["default","pumpkin","discoball","snowman","cookie"];
+function holidaySkinForDate(d){
+  const m=d.getMonth()+1, day=d.getDate();
+  if(m===10 && day>=29) return "pumpkin";          // Halloween
+  if((m===12 && day===31) || (m===1 && day===1)) return "discoball";   // New Year's
+  if(m===2 && day===14) return "cookie";           // Valentine's
+  if(m===12 && day>=23 && day<=27) return "snowman";   // Wintertide
+  return "default";
+}
+
+// ---- ONE difficulty score (a "threat index", ~0-90), used for par, item relief, selection, and display ----
+function difficultyOf(s){
+  let d=0;
+  d += Math.max(0,(s.size-12))*1.6;                                  // size / path length
+  d += (s.kind==="none" ? -3 : (MONSTER_DIFF[s.kind]!=null?MONSTER_DIFF[s.kind]:6));   // personality ("none" = no hunter, the easiest of all)
+  d += (Math.max(1,s.monsterCount||1)-1)*8;                          // extra monsters (infestation)
+  d += ((s.speedScale||1)-1)*28;                                     // weekday speed pressure
+  if(s.events){ if(s.events.trap)d+=4; if(s.events.treasure)d+=8; if(s.events.shift)d+=12; if(s.events.torch)d+=16; }
+  const ne=s.events?activeEvents(s.events).length:0;
+  if(ne>=2) d+=4*(ne-1);                                             // stacking compounds
+  if(s.items){ if(s.items.mask)d-=8; if(s.items.tnt)d-=5; if(s.items.shovel)d-=6; }   // relief
+  return Math.max(0,Math.round(d));
+}
+function diffDots(d){const n=Math.max(1,Math.min(5,Math.round(d/12)));return "●".repeat(n)+"○".repeat(5-n);}
+function diffTier(d){return d<14?"Easy":d<26?"Medium":d<40?"Hard":d<55?"Very hard":"Brutal";}
+// Daily dots are anchored to the weekday tier (so the ramp always reads true), with the high end of
+// each band when the day's maze is spicy (events / infestation / a tracking monster).
+function dailyDotsN(wd){
+  const band={1:[1,2],2:[1,2],3:[2,3],4:[2,3],5:[3,4],6:[3,4],0:[4,5]}[wd]||[1,2];
+  const spicy = activeEvents(ev).length>0 || monsters.length>1 || monsters[0].kind==="ogre" || monsters[0].kind==="phantom";
+  return spicy ? band[1] : band[0];
+}
+function dailyDots(wd){ const n=dailyDotsN(wd); return "●".repeat(n)+"○".repeat(5-n); }
+
+// ---- monster choice weighted by track + weekday (beast < goblin < ogre < phantom) ----
+function pickMonsterKind(rng, track, wd){
+  const h=wkHardness(wd);
+  let w;
+  if(track==="daily"){ w={beast:Math.max(0.3,5-h*4.2), goblin:4, ogre:0.4+h*4.2, phantom:0.03+h*2.2}; }
+  else if(track==="basic"){ w={beast:5, goblin:4, ogre:1.2, phantom:0.25}; }
+  else { w={beast:2.8, goblin:3.4, ogre:2.05, phantom:0.93}; }
+  if(track!=="daily"){ const hard=1+h*1.3; w.ogre*=hard; w.phantom*=hard*1.5; w.beast/=(1+h*0.7); }
+  const tot=w.beast+w.goblin+w.ogre+w.phantom; let r=rng()*tot;
+  if((r-=w.beast)<0)return "beast";
+  if((r-=w.goblin)<0)return "goblin";
+  if((r-=w.ogre)<0)return "ogre";
+  return "phantom";
+}
+// single Daily puzzle: one maze per day, gently ramping Monday(easy) -> Sunday(brutal)
+const DAILY_TORCH={1:0.00, 2:0.01, 3:0.05, 4:0.09, 5:0.18, 6:0.24, 0:0.30};   // small early-week chance, growing toward the weekend
+function rollDailyEvents(rng, wd){
+  const f=emptyFlags(), h=wkHardness(wd);
+  const p1=Math.max(0,(h-0.15))*1.15;                       // first event: ~0 Mon … ~0.98 Sat
+  let n = (rng()<p1)?1:0;
+  if(wd===0) n=Math.max(1,n);                               // Sunday always carries an event (truly brutal)
+  if(n && rng()<Math.max(0,(h-0.45))*1.1) n=2;              // a second only late in the week
+  // trap / treasure / infestation share the slate; the "none" slot preserves their odds now that torch rolls on its own
+  const addOne=()=>{ const w={trap:3, treasure:3, infestation:Math.max(0,(h-0.35))*4, none:(wd===0?0:h*3)}; const tot=w.trap+w.treasure+w.infestation+w.none; let r=rng()*tot; for(const k of ["trap","treasure","infestation","none"]){ if((r-=w[k])<0){ if(k!=="none") f[k]=true; return; } } };
+  for(let i=0;i<n;i++) addOne();
+  if(rng() < (DAILY_TORCH[wd]||0)) f.torch=true;            // torch is an independent roll, so it can co-occur with a big Sunday maze
+  return f;
+}
+function rollDailySize(rng, wd){
+  const h=wkHardness(wd);
+  let lo=12+Math.round(h*9), hi=15+Math.round(h*12);        // Mon ~12–15 … Sat ~21–24, climbing with difficulty
+  if(wd===0){ lo+=4; hi+=6; }                               // Sunday: very big (rows ~25–33)
+  return lo + Math.floor(rng()*(hi-lo+1));
+}
+
+// ---- Special-track events: count scales up across the week (so specials aren't just giant) ----
+function rollSpecialEvents(rng, wd){
+  const f=emptyFlags(), h=wkHardness(wd);
+  if(wd===0){ f.giant=true; f.shift=true; }             // Sunday: giant + signature evershifting walls
+  // each addOne adds a *distinct* event (no silent collisions), so the draw count == the number of events
+  const addOne=()=>{
+    const ww={trap:3, infestation:3.7, treasure:3, torch:(f.giant?0:1+h*2.5)};   // infestation (the multi-monster event) a touch likelier; torch rarer/hardest, never on giant
+    const opts=[], wt=[]; for(const k of ["trap","infestation","treasure","torch"]){ if(!f[k] && ww[k]>0){ opts.push(k); wt.push(ww[k]); } }
+    if(!opts.length) return;
+    let tot=wt.reduce((a,b)=>a+b,0), r=rng()*tot;
+    for(let i=0;i<opts.length;i++){ if((r-=wt[i])<0){ f[opts[i]]=true; return; } }
+  };
+  // count: usually 0–1; a second event is slim, a third very slim (both scale with the flavor's hardness)
+  let n;
+  if(wd===0){ n = rng()<0.40 ? 1 : (rng()<0.10 ? 2 : 0); }   // Sunday already has shift; usually +1, occasionally +2
+  else { n=0; const base=0.34+h*0.42;
+    if(rng()<base){ n=1;
+      if(rng()<0.06+h*0.10){ n=2;
+        if(rng()<0.09+h*0.10) n=3; } } }
+  for(let i=0;i<n;i++) addOne();
+  return f;
+}
+
+// ---- item plan tied to difficulty (relief on hard mazes); capped ----
+function rollItems(rng, d, ctx, boost){
+  const items={mask:false,tnt:false,shovel:false};
+  const chance=Math.min(0.66, (0.05 + d*0.011)*(boost||1));
+  if(rng()>=chance) return items;
+  const danger = ctx.events.infestation || ctx.kind==="phantom" || ctx.kind==="ogre";
+  const big = ctx.size>=24 || ctx.events.torch;
+  const pick=(w)=>{const t=Object.values(w).reduce((a,b)=>a+b,0);let r=rng()*t;for(const k in w){if((r-=w[k])<0)return k;}return null;};
+  const w={mask: danger?4:1.6, tnt: big?2.2:1.5, shovel: big?2.6:1.6};
+  const p1=pick(w); if(p1) items[p1]=true;
+  if(d>34 && rng()<0.30){ const w2=Object.assign({},w); delete w2[p1]; const p2=pick(w2); if(p2) items[p2]=true; }   // very hard -> maybe a 2nd
+  return items;
+}
+
+function eventFlagsForDate(track,k){
+  return rollDailyEvents(mulberry32(seedForDate(k)), parseKey(k).getDay());
+}
+
+function pickSizeBasic(rng){const o=[14,15,15,16,16,17,17,18];return wpick(rng,o);}          // rows (cols ~1.33x)
+function pickSizeSpecial(rng,wd){                                                            // rows, mostly medium-large
+  if(rng()<0.045) return wpick(rng,[11,12,12,13]);                                          // ~4%: an occasional small, frantic maze
+  let s=wpick(rng,[16,17,17,18,18,19,20,21]);
+  if(wkHardness(wd)>0.7 && rng()<0.4) s=Math.min(22,s+1);
+  return s;
+}
+function pickGiantSize(rng){const o=[20,21,21,22,22,23];return wpick(rng,o);}                // rows; cols ~27–31
+
+const DIRS=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+const at=(c,r)=> (c<0||r<0||c>=COLS||r>=ROWS) ? -1 : r*COLS+c;
+function openNeighbors(cell){const out=[];for(const[dc,dr,w] of DIRS){if(cell.walls[w])continue;const nc=cell.c+dc,nr=cell.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;out.push(cells[at(nc,nr)]);}return out;}
+
+function genMaze(rng){
+  cells=[];
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) cells.push({c,r,walls:[true,true,true,true],visited:false});
+  let cur=cells[0]; cur.visited=true; let count=1; const st=[];
+  while(count<COLS*ROWS){
+    const nb=[];
+    for(const[dc,dr,w,ow] of DIRS){const i=at(cur.c+dc,cur.r+dr);if(i>=0&&!cells[i].visited)nb.push({cell:cells[i],w,ow});}
+    if(nb.length){const p=nb[Math.floor(rng()*nb.length)];cur.walls[p.w]=false;p.cell.walls[p.ow]=false;st.push(cur);cur=p.cell;cur.visited=true;count++;}
+    else cur=st.pop();
+  }
+}
+const LOOP_DENSITY=0.4, LOOP_MIN_K=0.6;
+function braid(rng,mul){
+  const AVG=(COLS+ROWS)/2;
+  const target=Math.round(AVG*LOOP_DENSITY*(mul||1)), minLoop=Math.max(6,Math.round(AVG*LOOP_MIN_K));
+  let added=0,attempts=0,cap=COLS*ROWS*3;
+  while(added<target && attempts<cap){
+    attempts++;
+    const c=Math.floor(rng()*COLS), r=Math.floor(rng()*ROWS), di=Math.floor(rng()*4);
+    const [dc,dr,w,ow]=DIRS[di]; const nc=c+dc, nr=r+dr;
+    if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue;
+    const a=cells[at(c,r)], b=cells[at(nc,nr)];
+    if(!a.walls[w]) continue;
+    if(bfsDist({c,r},{c:nc,r:nr})>=minLoop){ a.walls[w]=false; b.walls[ow]=false; added++; }
+  }
+}
+function carveExitOn(rng,farFrom){
+  const border=[];
+  for(let c=1;c<COLS-1;c++){border.push({c,r:0,w:0});border.push({c,r:ROWS-1,w:2});}
+  for(let r=1;r<ROWS-1;r++){border.push({c:0,r,w:3});border.push({c:COLS-1,r,w:1});}
+  let pool=border;
+  if(farFrom){const f=border.filter(b=>Math.abs(b.c-farFrom.c)+Math.abs(b.r-farFrom.r)>=Math.round((COLS+ROWS)/2*0.8));if(f.length)pool=f;}
+  const ex=pool[Math.floor(rng()*pool.length)];
+  cells[at(ex.c,ex.r)].walls[ex.w]=false;
+  return {c:ex.c,r:ex.r,dir:ex.w};
+}
+function bfsField(from){
+  const dist=new Array(COLS*ROWS).fill(-1); const s=at(from.c,from.r); dist[s]=0; const q=[s]; let qi=0;
+  while(qi<q.length){const cur=q[qi++];const cell=cells[cur];for(const[dc,dr,w] of DIRS){if(cell.walls[w])continue;const nc=cell.c+dc,nr=cell.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;const ni=at(nc,nr);if(dist[ni]<0){dist[ni]=dist[cur]+1;q.push(ni);}}}
+  return dist;
+}
+function bfsDist(from,to){
+  const dist=new Array(COLS*ROWS).fill(-1); const s=at(from.c,from.r),g=at(to.c,to.r); dist[s]=0; const q=[s]; let qi=0;
+  while(qi<q.length){const cur=q[qi++];if(cur===g)return dist[g];const cell=cells[cur];for(const[dc,dr,w] of DIRS){if(cell.walls[w])continue;const nc=cell.c+dc,nr=cell.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;const ni=at(nc,nr);if(dist[ni]<0){dist[ni]=dist[cur]+1;q.push(ni);}}}
+  return dist[g];
+}
+// ---- arcade fairness: guarantee >=2 vertex-disjoint escape routes, so no single camper (esp. the ogre) can seal the only path ----
+function escapeFlow(S,E){   // max-flow (capped at 2) with unit vertex capacities -> # internally vertex-disjoint S->E paths
+  const N=COLS*ROWS, NN=2*N, head=new Int32Array(NN).fill(-1), to=[],cap=[],nxt=[];
+  const add=(u,v,c)=>{to.push(v);cap.push(c);nxt.push(head[u]);head[u]=to.length-1;to.push(u);cap.push(0);nxt.push(head[v]);head[v]=to.length-1;};
+  for(let i=0;i<N;i++) add(2*i,2*i+1,(i===S||i===E)?2:1);
+  for(let i=0;i<N;i++){const cell=cells[i];for(const[dc,dr,w] of DIRS){if(cell.walls[w])continue;const nc=cell.c+dc,nr=cell.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;add(2*i+1,2*at(nc,nr),2);}}
+  const sr=2*S+1,sk=2*E; let flow=0,vis;
+  while(flow<2){const prevE=new Int32Array(NN).fill(-1);vis=new Uint8Array(NN);vis[sr]=1;const q=[sr];let qi=0,f=false;
+    while(qi<q.length){const u=q[qi++];if(u===sk){f=true;break;}for(let e=head[u];e!==-1;e=nxt[e])if(cap[e]>0&&!vis[to[e]]){vis[to[e]]=1;prevE[to[e]]=e;q.push(to[e]);}}
+    if(!f)break; let v=sk; while(v!==sr){const e=prevE[v];cap[e]--;cap[e^1]++;v=to[e^1];} flow++;}
+  vis=new Uint8Array(NN);vis[sr]=1;const q=[sr];let qi=0;
+  while(qi<q.length){const u=q[qi++];for(let e=head[u];e!==-1;e=nxt[e])if(cap[e]>0&&!vis[to[e]]){vis[to[e]]=1;q.push(to[e]);}}
+  return {flow,RS:vis};
+}
+function ensureEscapeRedundancy(rng,s,e){   // open the wall that bridges the lone cut, repeat until two disjoint routes exist
+  for(let tries=0;tries<40;tries++){
+    const {flow,RS}=escapeFlow(s,e); if(flow>=2) return;
+    const cand=[];
+    for(let i=0;i<COLS*ROWS;i++){ if(!RS[2*i+1]) continue; const cell=cells[i];
+      for(const[dc,dr,w,ow] of DIRS){ const nc=cell.c+dc,nr=cell.r+dr; if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue; const j=at(nc,nr); if(cell.walls[w] && !RS[2*j]) cand.push([i,j,w,ow]); } }
+    if(!cand.length) return;
+    const [i,j,w,ow]=cand[Math.floor(rng()*cand.length)];
+    cells[i].walls[w]=false; cells[j].walls[ow]=false;
+  }
+}
+function placeRoom(rng){
+  const dist=bfsField({c:exitCell.c,r:exitCell.r});
+  let maxD=0; for(const d of dist) if(d>maxD) maxD=d;
+  const minDist=Math.max(10,Math.round(maxD*0.45));
+  const cand=[];
+  for(let ry=0;ry<=ROWS-2;ry++) for(let rx=0;rx<=COLS-2;rx++) if(dist[at(rx,ry)]>=minDist) cand.push({rx,ry});
+  if(!cand.length){let best={rx:0,ry:0},bd=-1;for(let ry=0;ry<=ROWS-2;ry++)for(let rx=0;rx<=COLS-2;rx++){const d=dist[at(rx,ry)];if(d>bd){bd=d;best={rx,ry};}}return best;}
+  return cand[Math.floor(rng()*cand.length)];
+}
+function carveRoomAt(rx,ry){
+  const A=cells[at(rx,ry)],B=cells[at(rx+1,ry)],C=cells[at(rx,ry+1)],D=cells[at(rx+1,ry+1)];
+  A.walls[1]=B.walls[3]=false; C.walls[1]=D.walls[3]=false;
+  A.walls[2]=C.walls[0]=false; B.walls[2]=D.walls[0]=false;
+}
+// guarantee at least two ways out of the 2x2 lair -> a loop near the start (no dead-end traps, esp. vs phantom)
+function ensureStartExits(rng,rx,ry){
+  const roomSet=new Set([rx+","+ry,(rx+1)+","+ry,rx+","+(ry+1),(rx+1)+","+(ry+1)]);
+  const opp={0:2,1:3,2:0,3:1};
+  const edges=[
+    [rx,ry,0,rx,ry-1],[rx+1,ry,0,rx+1,ry-1],
+    [rx,ry,3,rx-1,ry],[rx,ry+1,3,rx-1,ry+1],
+    [rx+1,ry,1,rx+2,ry],[rx+1,ry+1,1,rx+2,ry+1],
+    [rx,ry+1,2,rx,ry+2],[rx+1,ry+1,2,rx+1,ry+2]
+  ].filter(e=>e[3]>=0&&e[4]>=0&&e[3]<COLS&&e[4]<ROWS&&!roomSet.has(e[3]+","+e[4]));
+  let open=edges.filter(e=>!cells[at(e[0],e[1])].walls[e[2]]);
+  const closed=edges.filter(e=>cells[at(e[0],e[1])].walls[e[2]]);
+  for(let i=closed.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[closed[i],closed[j]]=[closed[j],closed[i]];}
+  while(open.length<3 && closed.length){
+    const e=closed.pop();
+    cells[at(e[0],e[1])].walls[e[2]]=false; cells[at(e[3],e[4])].walls[opp[e[2]]]=false;
+    open.push(e);
+  }
+}
+function placeFarFrom(rng,from,minFrac,occ,avoidDead,away,awayFrac){
+  const dist=bfsField(from); let maxD=0; for(const d of dist) if(d>maxD) maxD=d;
+  let adist=null, athr=0; if(away){ adist=bfsField(away); let am=0; for(const d of adist) if(d>am) am=d; athr=Math.round(am*(awayFrac||0.4)); }
+  let cand=[];
+  for(const cell of cells){const d=dist[at(cell.c,cell.r)]; if(d>=Math.round(maxD*minFrac) && !occ.has(cell.c+","+cell.r) && (!adist || adist[at(cell.c,cell.r)]>=athr)) cand.push(cell);}
+  if(avoidDead){ const open=cand.filter(c=>openNeighbors(cells[at(c.c,c.r)]).length>=2); if(open.length) cand=open; }   // not a dead-end -> escapable
+  const pool=cand.length?cand:cells.filter(c=>!occ.has(c.c+","+c.r));
+  return pool[Math.floor(rng()*pool.length)];
+}
+/* pickups scatter ANYWHERE now (rarer; a little likelier on event days) */
+function placeItems(rng,occ,plan){
+  pickups=[];
+  const dist=bfsField(player), cand=[];
+  for(const cell of cells){const key=cell.c+","+cell.r;if(occ.has(key))continue;if(dist[at(cell.c,cell.r)]<3)continue;cand.push(cell);}
+  const take=()=>{ if(!cand.length)return null; const c=cand.splice(Math.floor(rng()*cand.length),1)[0]; occ.add(c.c+","+c.r); return c; };
+  if(plan.mask){ const c=take(); if(c) pickups.push({c:c.c,r:c.r,type:"mask",taken:false}); }
+  if(plan.tnt){ const c=take(); if(c) pickups.push({c:c.c,r:c.r,type:"tnt",taken:false}); }
+  if(plan.shovel){ const a=take(); if(a){
+    const fa=bfsField(a); let b=null,bd=-1;
+    for(const cell of cand){const d=fa[at(cell.c,cell.r)]; if(d>bd){bd=d;b=cell;}}
+    if(b){ occ.add(b.c+","+b.r); pickups.push({c:a.c,r:a.r,type:"shovel",taken:false,dig:{c:b.c,r:b.r}}); }
+  }}
+}
+function explodeWalls(bc,br){
+  const D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+  for(let r=br-1;r<=br+1;r++) for(let c=bc-1;c<=bc+1;c++){
+    if(c<0||r<0||c>=COLS||r>=ROWS) continue;
+    const cell=cells[at(c,r)];
+    for(const [dc,dr,w,ow] of D){
+      const nc=c+dc,nr=r+dr;
+      if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue;   // never blow the outer border (no new exits)
+      cell.walls[w]=false; cells[at(nc,nr)].walls[ow]=false;   // open the 3x3 core AND punch out to its neighbors
+    }
+  }
+}
+function nextStepToward(from,to){
+  const start=at(from.c,from.r),goal=at(to.c,to.r);
+  if(start===goal) return null;
+  const prev=new Array(COLS*ROWS).fill(-1),seenA=new Array(COLS*ROWS).fill(false);
+  const q=[start]; seenA[start]=true;
+  while(q.length){
+    const cur=q.shift(); const cell=cells[cur]; if(cur===goal) break;
+    for(const[dc,dr,w] of DIRS){if(cell.walls[w])continue;const nc=cell.c+dc,nr=cell.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;const ni=at(nc,nr);if(!seenA[ni]){seenA[ni]=true;prev[ni]=cur;q.push(ni);}}
+  }
+  if(!seenA[goal]) return null;
+  let node=goal; while(prev[node]!==start) node=prev[node];
+  return cells[node];
+}
+
+/* ---- monster personalities ----
+   goblin  : steady optimal shortest-path hunt (juke it with loops)
+   beast   : drifts toward you but takes wrong turns (erratic) — slit-eyed
+   ogre    : optimal pathing, alternating 1-step then 2-step lunges (learn the rhythm)
+   phantom : optimal pursuit, but ~80% of moves it phases straight through a wall  */
+const KIND_LABEL={goblin:"The Goblin",beast:"The Beast",ogre:"The Ogre",phantom:"The Phantom"};
+function assignKind(m,rng,track,wd){m.kind=pickMonsterKind(rng,track,wd);m.alt=false;}
+function projectAhead(pos,dir,k){
+  if(dir[0]===0&&dir[1]===0) return {c:pos.c,r:pos.r};
+  let c=pos.c,r=pos.r;
+  for(let i=0;i<k;i++){const cell=cells[at(c,r)];const w=dir[0]===0?(dir[1]<0?0:2):(dir[0]<0?3:1);if(cell.walls[w])break;c+=dir[0];r+=dir[1];}
+  return {c,r};
+}
+function monsterStep(m){
+  switch(m.kind){
+    case "beast":{ if(mrand()<0.42){const op=openNeighbors(cells[at(m.c,m.r)]); if(op.length) return op[Math.floor(mrand()*op.length)];} return nextStepToward(m,player); }   // feral drifter
+    case "phantom":{
+      if(mrand()<0.80){
+        let best=null,bd=1e9;
+        for(const[dc,dr] of [[0,-1],[1,0],[0,1],[-1,0]]){const nc=m.c+dc,nr=m.r+dr;if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue;const d=Math.abs(nc-player.c)+Math.abs(nr-player.r);if(d<bd){bd=d;best={c:nc,r:nr};}}
+        if(best){
+          const wi=(best.c>m.c)?1:(best.c<m.c)?3:(best.r>m.r)?2:0;     // wall index toward the chosen cell
+          if(cells[at(m.c,m.r)].walls[wi]){ m.phaseEdge={c:m.c,r:m.r,w:wi}; m.phaseFx=2; }   // telegraph: it slipped through a wall
+          return best;
+        }
+      }
+      return nextStepToward(m,player);
+    }
+    case "ogre":{ if(mrand()<0.07){ const opt=nextStepToward(m,player); const alts=openNeighbors(cells[at(m.c,m.r)]).filter(n=>!(opt&&n.c===opt.c&&n.r===opt.r)); if(alts.length) return alts[Math.floor(mrand()*alts.length)]; } return nextStepToward(m,player); }   // ~7% it lurches the wrong way — a fighting chance to juke
+    default: return nextStepToward(m,player); // goblin (relentless); ogre target + lunge cadence handled in advanceMonster
+  }
+}
+function advanceMonster(m){   // one turn of movement per personality; returns true if it catches you
+  let steps=1;
+  if(m.kind==="ogre"){ m.wind=!m.wind; steps=m.wind?0:2; m.winding=m.wind; }   // wind up (0), then charge (2): averages 1/turn (fair) but punches across a gap
+  for(let s=0;s<steps;s++){
+    const dest=monsterStep(m);
+    if(dest){ m.c=dest.c; m.r=dest.r; }
+    if(m.c===player.c && m.r===player.r){ return collide(m); }   // per-substep so a lunge can never jump over you
+  }
+  return false;
+}
+
+/* ---- drawing ---- */
+const canvas=document.getElementById("maze"), ctx=canvas.getContext("2d");
+let cell=24, padX=0, padY=0;
+function fitCanvas(){
+  const dpr=window.devicePixelRatio||1;
+  const landscape = window.innerWidth > window.innerHeight;
+  const maxW=Math.min(canvas.parentElement.clientWidth, 860);
+  const maxH=Math.max(200, Math.min(window.innerHeight*(landscape?0.74:0.56), 660));
+  cell=Math.max(6, Math.floor(Math.min(maxW/COLS, maxH/ROWS)));
+  const cw=cell*COLS, ch=cell*ROWS;
+  canvas.style.width=cw+"px"; canvas.style.height=ch+"px";
+  canvas.width=cw*dpr; canvas.height=ch*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  padX=0; padY=0;
+  draw();
+}
+const cssVar=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const cx=c=>padX+c*cell, cy=r=>padY+r*cell, center=(c,r)=>[cx(c)+cell/2,cy(r)+cell/2];
+
+function draw(){
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.width/dpr, h=canvas.height/dpr;
+  ctx.clearRect(0,0,w,h);
+  const fog = currentMode==="daily" && !started && state==="playing";   // Daily: veil only pre-start; stays visible after capture so you can plan the replay
+  if(fog && "filter" in ctx) ctx.filter="blur("+Math.max(5,cell*0.5)+"px)";
+  drawScene();
+  if(fog){
+    if("filter" in ctx) ctx.filter="none";
+    ctx.fillStyle="rgba(233,224,204,0.62)"; ctx.fillRect(0,0,w,h);   // heavier veil — you sense the shape, can't trace the route
+    if(state!=="lost"){                                              // pre-start prompt only (on capture the verdict overlay does the talking)
+      ctx.save();
+      ctx.font='600 '+Math.max(13,Math.min(22,cell*1.1))+"px 'Special Elite', monospace";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      const label="▶  MOVE TO BEGIN";
+      const tw=ctx.measureText(label).width;
+      ctx.fillStyle="rgba(31,28,23,0.92)"; roundRectPath(ctx,w/2-tw/2-16,h/2-20,tw+32,40,8); ctx.fill();
+      ctx.fillStyle="#e9e0cc"; ctx.fillText(label,w/2,h/2+1);
+      ctx.restore();
+    }
+    return;
+  }
+  if(ev.torch && state==="playing") drawTorch(w,h);
+  if(state==="lost"){ if(lockstep){ drawCapture(); } else drawShroud(w,h); }   // Tutorial keeps study-the-maze; Daily handled by the veil above
+  else if(state==="won" && currentMode!=="leisure") drawShroud(w,h);
+}
+function drawTrail(){
+  if(trail.length<2) return;
+  ctx.save();
+  ctx.strokeStyle="rgba(44,74,110,0.28)"; ctx.lineWidth=Math.max(1.4,cell*0.10); ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.setLineDash([Math.max(2,cell*0.06), Math.max(3,cell*0.16)]);
+  ctx.beginPath();
+  let pen=false;
+  for(let i=0;i<trail.length;i++){
+    const a=trail[i], [x,y]=center(a.c,a.r);
+    if(i>0){ const b=trail[i-1]; const adj=Math.abs(a.c-b.c)+Math.abs(a.r-b.r)===1; if(adj){ ctx.lineTo(x,y); pen=true; } else { ctx.moveTo(x,y); } }   // gap across tunnels
+    else ctx.moveTo(x,y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function paintFills(){
+  if(!painted) return;
+  for(const [i,hue] of painted){
+    const c=i%COLS, r=(i-c)/COLS;
+    ctx.fillStyle="hsla("+hue+",70%,62%,0.45)";
+    ctx.fillRect(cx(c)+1.5, cy(r)+1.5, cell-3, cell-3);
+  }
+}
+function drawCapture(){
+  if(!caughtAt) return;
+  const [x,y]=center(caughtAt.c,caughtAt.r);
+  ctx.save();
+  ctx.fillStyle="rgba(166,52,43,0.92)";
+  const blobs=[[0,0,0.34],[0.42,-0.18,0.14],[-0.38,0.22,0.16],[0.28,0.34,0.12],[-0.3,-0.32,0.11],[0.5,0.28,0.08],[-0.52,-0.1,0.09]];
+  for(const [bx,by,br] of blobs){ ctx.beginPath(); ctx.arc(x+bx*cell, y+by*cell, br*cell, 0, Math.PI*2); ctx.fill(); }
+  for(let i=0;i<7;i++){ const a=(i/7)*Math.PI*2, d=(0.5+0.5*((i*37)%10)/10)*cell*0.7; ctx.beginPath(); ctx.arc(x+Math.cos(a)*d, y+Math.sin(a)*d, cell*0.03, 0, Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function exitTint(ex){ ctx.fillStyle="rgba(60,107,74,0.18)"; ctx.fillRect(cx(ex.c)+2,cy(ex.r)+2,cell-4,cell-4); }
+function drawScene(){
+  if(currentMode==="leisure") paintFills();
+  if(currentMode!=="leisure"){
+    exitTint(exitCell);
+    if(trapExit && !trapExit.sprung) exitTint(trapExit);   // identical to the real exit
+  }
+  ctx.strokeStyle=cssVar('--ink'); ctx.lineWidth=Math.max(1.6,cell*0.07); ctx.lineCap="round";
+  ctx.beginPath();
+  for(const cc of cells){
+    const x=cx(cc.c),y=cy(cc.r);
+    if(cc.walls[0]){ctx.moveTo(x,y);ctx.lineTo(x+cell,y);}
+    if(cc.walls[1]){ctx.moveTo(x+cell,y);ctx.lineTo(x+cell,y+cell);}
+    if(cc.walls[2]){ctx.moveTo(x,y+cell);ctx.lineTo(x+cell,y+cell);}
+    if(cc.walls[3]){ctx.moveTo(x,y);ctx.lineTo(x,y+cell);}
+  }
+  ctx.stroke();
+  if(showTrail || currentMode==="tutorial") drawTrail();
+  if(currentMode!=="leisure"){
+    drawExitArrow(exitCell,false);
+    if(trapExit) drawExitArrow(trapExit, trapExit.sprung);  // faded once sprung
+  }
+  for(const p of pickups) if(!p.taken) drawPickup(p);
+  if(treasure) drawTreasure(treasure.c,treasure.r);
+  for(const m of monsters) drawMonster(m);
+  drawYou(player.c,player.r);
+}
+function drawTorch(w,h){
+  const [px,py]=center(player.c,player.r); const R=cell*4.6;
+  const g=ctx.createRadialGradient(px,py,cell*0.6,px,py,R);
+  g.addColorStop(0,"rgba(18,16,13,0)");
+  g.addColorStop(0.62,"rgba(18,16,13,0)");
+  g.addColorStop(1,"rgba(18,16,13,0.96)");
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+}
+function drawShroud(w,h){
+  ctx.save();
+  ctx.fillStyle="rgba(26,24,20,0.92)"; ctx.fillRect(0,0,w,h);
+  const g=Math.max(16,cell);
+  ctx.strokeStyle="rgba(92,86,72,0.30)"; ctx.lineWidth=1; ctx.beginPath();
+  for(let x=0;x<=w;x+=g){ctx.moveTo(x,0);ctx.lineTo(x,h);}
+  for(let y=0;y<=h;y+=g){ctx.moveTo(0,y);ctx.lineTo(w,y);}
+  ctx.stroke();
+  ctx.strokeStyle="rgba(92,86,72,0.16)"; ctx.beginPath();
+  for(let d=-h;d<w;d+=g/1.5){ctx.moveTo(d,0);ctx.lineTo(d+h,h);}
+  ctx.stroke();
+  ctx.restore();
+}
+function drawYou(c,r){
+  const [x,y]=center(c,r); let s=1;
+  if(state==="playing" && threat<=4){
+    const close=5-threat; const freq=1.3+close*0.7;
+    s=1+(0.10+close*0.03)*Math.max(0,Math.sin(Date.now()/1000*freq*2*Math.PI));
+    ctx.strokeStyle="rgba(166,52,43,"+(0.22+close*0.12)+")";
+    ctx.lineWidth=Math.max(1.5,cell*0.06);
+    ctx.beginPath();ctx.arc(x,y,cell*0.30*s+cell*0.05,0,Math.PI*2);ctx.stroke();
+  }
+  drawYouBody(currentSkin||"default", x, y, cell*0.27*s);
+  if(hasTreasure){const gx=x+cell*0.18,gy=y-cell*0.18,g=cell*0.085;ctx.fillStyle=cssVar('--treasure');ctx.beginPath();ctx.moveTo(gx-g*0.55,gy-g*0.5);ctx.lineTo(gx+g*0.55,gy-g*0.5);ctx.lineTo(gx,gy+g);ctx.closePath();ctx.fill();}
+  if(masks>0){const mx=x-cell*0.18,my=y-cell*0.18,m=cell*0.11;ctx.fillStyle=cssVar('--mask');ctx.beginPath();ctx.moveTo(mx-m,my-m*0.7);ctx.lineTo(mx+m,my-m*0.7);ctx.lineTo(mx,my+m);ctx.closePath();ctx.fill();
+    if(masks>1){ctx.fillStyle="#1f1c17";ctx.font="bold "+Math.round(cell*0.16)+"px 'Special Elite',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(masks),mx,my-m*0.05);}}
+}
+// Player piece — default token, or a holiday skin. Drawn centered at (x,y) with body radius R.
+function drawYouBody(skin,x,y,R){
+  ctx.save();
+  if(skin==="pumpkin"){
+    ctx.fillStyle="#5f7b35"; ctx.fillRect(x-R*0.12,y-R*1.2,R*0.24,R*0.5);                 // stem
+    ctx.fillStyle="#e8821e"; ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill();        // body
+    ctx.strokeStyle="rgba(150,78,12,0.5)"; ctx.lineWidth=Math.max(1,R*0.09);
+    for(const off of [-0.46,0,0.46]){ ctx.beginPath(); ctx.ellipse(x+off*R,y,R*0.3,R*0.95,0,-Math.PI/2.2,Math.PI/2.2); ctx.stroke(); }   // ribs
+    ctx.fillStyle="#2a1708";
+    const tri=(px,py,w,h,down)=>{ ctx.beginPath(); if(down){ctx.moveTo(px-w,py-h);ctx.lineTo(px+w,py-h);ctx.lineTo(px,py+h);} else {ctx.moveTo(px-w,py+h);ctx.lineTo(px+w,py+h);ctx.lineTo(px,py-h);} ctx.closePath(); ctx.fill(); };
+    tri(x-R*0.42,y-R*0.12,R*0.2,R*0.24,true); tri(x+R*0.42,y-R*0.12,R*0.2,R*0.24,true);    // eyes
+    ctx.beginPath();                                                                        // toothy grin
+    ctx.moveTo(x-R*0.55,y+R*0.28); ctx.lineTo(x-R*0.28,y+R*0.5); ctx.lineTo(x-R*0.1,y+R*0.32);
+    ctx.lineTo(x+R*0.1,y+R*0.5); ctx.lineTo(x+R*0.32,y+R*0.32); ctx.lineTo(x+R*0.55,y+R*0.5);
+    ctx.lineTo(x+R*0.4,y+R*0.18); ctx.lineTo(x-R*0.4,y+R*0.18); ctx.closePath(); ctx.fill();
+  } else if(skin==="discoball"){
+    ctx.save(); ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.clip();
+    const g=ctx.createRadialGradient(x-R*0.35,y-R*0.35,R*0.1,x,y,R*1.1); g.addColorStop(0,"#eef3f7"); g.addColorStop(1,"#8b97a5");
+    ctx.fillStyle=g; ctx.fillRect(x-R,y-R,2*R,2*R);
+    const t=R*0.5; ctx.strokeStyle="rgba(72,82,94,0.45)"; ctx.lineWidth=Math.max(0.6,R*0.05);
+    for(let i=-2;i<=2;i++){ ctx.beginPath();ctx.moveTo(x+i*t,y-R);ctx.lineTo(x+i*t,y+R);ctx.stroke(); ctx.beginPath();ctx.moveTo(x-R,y+i*t);ctx.lineTo(x+R,y+i*t);ctx.stroke(); }
+    ctx.fillStyle="rgba(255,255,255,0.78)"; for(const[fx,fy] of [[-0.5,-0.5],[0.05,0.4],[0.5,-0.05],[-0.45,0.3]]){ ctx.fillRect(x+fx*R-t*0.38,y+fy*R-t*0.38,t*0.76,t*0.76); }
+    ctx.restore();
+    ctx.strokeStyle="rgba(88,98,110,0.7)"; ctx.lineWidth=Math.max(1,R*0.08); ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,0.92)"; ctx.lineWidth=Math.max(1,R*0.07); ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(x-R*0.55,y-R*0.5);ctx.lineTo(x-R*0.2,y-R*0.5);ctx.moveTo(x-R*0.375,y-R*0.67);ctx.lineTo(x-R*0.375,y-R*0.33);ctx.stroke();   // sparkle
+  } else if(skin==="snowman"){
+    ctx.fillStyle="#f7f9fb"; ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(120,132,144,0.55)"; ctx.lineWidth=Math.max(1,R*0.07); ctx.stroke();   // outline reads on cream bg
+    ctx.fillStyle="#262420"; ctx.beginPath();ctx.arc(x-R*0.34,y-R*0.2,R*0.11,0,Math.PI*2);ctx.fill(); ctx.beginPath();ctx.arc(x+R*0.34,y-R*0.2,R*0.11,0,Math.PI*2);ctx.fill();   // coal eyes
+    ctx.fillStyle="#e8821e"; ctx.beginPath();ctx.moveTo(x,y-R*0.04);ctx.lineTo(x,y+R*0.16);ctx.lineTo(x+R*0.6,y+R*0.06);ctx.closePath();ctx.fill();   // carrot nose
+    ctx.fillStyle="#262420"; for(const sx of [-0.3,0,0.3]){ ctx.beginPath();ctx.arc(x+sx*R,y+R*0.5-Math.abs(sx)*R*0.2,R*0.055,0,Math.PI*2);ctx.fill(); }   // coal smile
+  } else if(skin==="cookie"){
+    ctx.fillStyle="#cca468"; ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill();                    // cookie base
+    ctx.strokeStyle="rgba(122,82,40,0.55)"; ctx.lineWidth=Math.max(1,R*0.07); ctx.stroke();
+    ctx.fillStyle="#fbeef1"; ctx.beginPath();ctx.arc(x,y,R*0.8,0,Math.PI*2);ctx.fill();                 // frosting (cookie rim shows)
+    ctx.strokeStyle="rgba(214,160,178,0.7)"; ctx.lineWidth=Math.max(0.8,R*0.05); ctx.stroke();
+    for(const[sx,sy,sc] of [[-0.44,-0.28,"#7fb4e0"],[0.46,0.2,"#f5c542"],[0.08,-0.52,"#7ed59a"],[-0.5,0.22,"#e58fb6"]]){ ctx.save(); ctx.translate(x+sx*R,y+sy*R); ctx.rotate((sx+sy)*2.3); ctx.fillStyle=sc; ctx.fillRect(-R*0.1,-R*0.034,R*0.2,R*0.068); ctx.restore(); }   // sprinkles
+    const hs=R*0.66; ctx.fillStyle="#d6455f";                                                            // heart, on the frosting
+    ctx.beginPath();ctx.arc(x-hs*0.4,y-hs*0.12,hs*0.42,0,Math.PI*2);ctx.arc(x+hs*0.4,y-hs*0.12,hs*0.42,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-hs*0.78,y);ctx.lineTo(x+hs*0.78,y);ctx.lineTo(x,y+hs*0.85);ctx.closePath();ctx.fill();
+  } else {
+    ctx.fillStyle=cssVar('--you'); ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.beginPath();ctx.arc(x-R*0.3,y-R*0.3,R*0.28,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawMonster(m){
+  const c=m.c,r=m.r,kind=m.kind||"goblin"; const [x,y]=center(c,r); const R=cell*0.32;
+  if(m.phaseFx>0){                            // telegraph: phantom slipped through this wall
+    const e=m.phaseEdge; if(e){ const ex=cx(e.c),ey=cy(e.r);
+      ctx.save(); ctx.strokeStyle="rgba(129,89,196,0.9)"; ctx.lineWidth=Math.max(1.5,cell*0.06); ctx.lineCap="round"; ctx.shadowColor="rgba(129,89,196,0.8)"; ctx.shadowBlur=cell*0.4;
+      let x1,y1,x2,y2;
+      if(e.w===0){x1=ex;y1=ey;x2=ex+cell;y2=ey;} else if(e.w===1){x1=ex+cell;y1=ey;x2=ex+cell;y2=ey+cell;} else if(e.w===2){x1=ex;y1=ey+cell;x2=ex+cell;y2=ey+cell;} else {x1=ex;y1=ey;x2=ex;y2=ey+cell;}
+      const mx=(x1+x2)/2,my=(y1+y2)/2,nx=(y2-y1),ny=-(x2-x1),nl=Math.hypot(nx,ny)||1,j=cell*0.12;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(mx+nx/nl*j,my+ny/nl*j); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore(); }
+    m.phaseFx--;
+  }
+  if(kind==="ogre" && m.winding){             // charge wind-up: it's coiling to lunge
+    const p=0.5+0.5*Math.sin(Date.now()/120);
+    ctx.save(); ctx.strokeStyle="rgba(166,52,43,"+(0.35+0.4*p)+")"; ctx.lineWidth=Math.max(1.6,cell*0.05);
+    ctx.beginPath(); ctx.arc(x,y,cell*0.40+cell*0.04*p,0,Math.PI*2); ctx.stroke(); ctx.restore();
+  }
+  ctx.save();
+  ctx.shadowColor="rgba(166,52,43,0.5)"; ctx.shadowBlur=cell*0.5;
+  ctx.fillStyle=cssVar('--monster');
+  if(kind==="phantom") ctx.globalAlpha=0.5;
+  ctx.beginPath();
+  for(let i=0;i<=14;i++){const a=(i/14)*Math.PI*2;const rad=R*(0.80+0.20*Math.sin(a*3+c+r));const px=x+Math.cos(a)*rad,py=y+Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  ctx.closePath();ctx.fill();
+  ctx.restore();
+  const pale="rgba(233,224,204,0.95)", dark="rgba(31,28,23,0.85)";
+  if(kind==="ogre"){                         // single big cyclops eye
+    ctx.fillStyle=pale; ctx.beginPath();ctx.arc(x,y-cell*0.03,cell*0.12,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=dark; ctx.beginPath();ctx.arc(x,y-cell*0.03,cell*0.05,0,Math.PI*2);ctx.fill();
+  } else if(kind==="beast"){                  // vertical focused slits
+    ctx.fillStyle=pale; ctx.save();ctx.translate(x,y-cell*0.05);
+    ctx.beginPath();ctx.ellipse(-cell*0.10,0,cell*0.033,cell*0.088,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse( cell*0.10,0,cell*0.033,cell*0.088,0,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  } else if(kind==="phantom"){                // crossed "x" eyes (on the translucent body)
+    ctx.strokeStyle=pale; ctx.lineWidth=Math.max(1,cell*0.032); ctx.lineCap="round";
+    const s=cell*0.055;
+    for(const ex of [x-cell*0.10, x+cell*0.10]){
+      ctx.beginPath();ctx.moveTo(ex-s,y-cell*0.05-s);ctx.lineTo(ex+s,y-cell*0.05+s);
+      ctx.moveTo(ex+s,y-cell*0.05-s);ctx.lineTo(ex-s,y-cell*0.05+s);ctx.stroke();
+    }
+  } else {                                    // goblin: two round eyes with pupils
+    ctx.fillStyle=pale;
+    ctx.beginPath();ctx.arc(x-cell*0.10,y-cell*0.05,cell*0.075,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+cell*0.10,y-cell*0.05,cell*0.075,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=dark;
+    ctx.beginPath();ctx.arc(x-cell*0.10,y-cell*0.04,cell*0.035,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+cell*0.10,y-cell*0.04,cell*0.035,0,Math.PI*2);ctx.fill();
+  }
+}
+function drawExitArrow(ex,faded){
+  ctx.save();
+  if(faded) ctx.globalAlpha=0.28;
+  const x=cx(ex.c),y=cy(ex.r),m=cell/2;
+  ctx.fillStyle=cssVar('--exit');
+  let ax=x+m,ay=y+m,ang=0;
+  if(ex.dir===0){ay=y;ang=-Math.PI/2;} else if(ex.dir===2){ay=y+cell;ang=Math.PI/2;}
+  else if(ex.dir===3){ax=x;ang=Math.PI;} else {ax=x+cell;ang=0;}
+  ctx.translate(ax,ay);ctx.rotate(ang);
+  ctx.beginPath();ctx.moveTo(cell*0.05,-cell*0.16);ctx.lineTo(cell*0.24,0);ctx.lineTo(cell*0.05,cell*0.16);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function drawPickup(p){
+  const [x,y]=center(p.c,p.r);
+  if(p.type==="tnt"){
+    const sw=cell*0.10, sh=cell*0.34, top=y-cell*0.13, gap=cell*0.115;
+    ctx.fillStyle=cssVar('--tnt');                                  // three dynamite sticks
+    for(let i=-1;i<=1;i++) ctx.fillRect(x+i*gap-sw/2, top, sw, sh);
+    ctx.fillStyle="rgba(255,255,255,0.16)";                          // top cap highlight
+    for(let i=-1;i<=1;i++) ctx.fillRect(x+i*gap-sw/2, top, sw, cell*0.04);
+    ctx.fillStyle="rgba(31,28,23,0.22)";                             // bottom shade
+    for(let i=-1;i<=1;i++) ctx.fillRect(x+i*gap-sw/2, top+sh-cell*0.04, sw, cell*0.04);
+    ctx.fillStyle="rgba(31,28,23,0.5)";                              // binding straps
+    ctx.fillRect(x-gap-sw/2, top+sh*0.26, gap*2+sw, cell*0.05);
+    ctx.fillRect(x-gap-sw/2, top+sh*0.60, gap*2+sw, cell*0.05);
+    ctx.strokeStyle="#6f5328"; ctx.lineWidth=Math.max(1.3,cell*0.035); ctx.lineCap="round";   // fuse
+    ctx.beginPath(); ctx.moveTo(x+gap, top); ctx.quadraticCurveTo(x+gap+cell*0.11, top-cell*0.12, x+gap+cell*0.03, top-cell*0.18); ctx.stroke();
+    ctx.fillStyle=cssVar('--monster'); ctx.beginPath(); ctx.arc(x+gap+cell*0.03, top-cell*0.19, cell*0.045, 0, Math.PI*2); ctx.fill();   // spark
+    return;
+  }
+  if(p.type==="shovel"){
+    ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/5);
+    ctx.strokeStyle="#7a5a2a"; ctx.lineWidth=Math.max(1.6,cell*0.05); ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(0,-cell*0.22); ctx.lineTo(0,cell*0.04); ctx.stroke();            // handle
+    ctx.beginPath(); ctx.arc(0,-cell*0.245,cell*0.055,Math.PI*0.05,Math.PI*0.95); ctx.stroke();   // grip
+    ctx.fillStyle="#9aa0a6"; ctx.beginPath();                                                     // spade blade
+    ctx.moveTo(-cell*0.10,cell*0.02); ctx.lineTo(cell*0.10,cell*0.02); ctx.lineTo(cell*0.07,cell*0.19); ctx.lineTo(0,cell*0.25); ctx.lineTo(-cell*0.07,cell*0.19); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    return;
+  }
+  if(p.type==="tunnel"){
+    ctx.fillStyle="#15120e"; ctx.beginPath(); ctx.ellipse(x,y,cell*0.23,cell*0.18,0,0,Math.PI*2); ctx.fill();           // dark hole
+    ctx.strokeStyle="rgba(31,28,23,0.55)"; ctx.lineWidth=Math.max(1,cell*0.03); ctx.beginPath(); ctx.ellipse(x,y,cell*0.23,cell*0.18,0,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,0.10)"; ctx.lineWidth=Math.max(1,cell*0.02); ctx.beginPath(); ctx.ellipse(x,y-cell*0.02,cell*0.17,cell*0.11,0,Math.PI,2*Math.PI); ctx.stroke();   // rim glint
+    return;
+  }
+  // mask (the "pass" tool) — a softened inverted-triangle face in the monster's style
+  const s=cell*0.22, pale="rgba(233,224,204,0.95)";
+  ctx.fillStyle=cssVar('--mask');
+  ctx.beginPath();
+  ctx.moveTo(x-s,y-s*0.70);
+  ctx.quadraticCurveTo(x, y-s*0.92, x+s, y-s*0.70);        // top edge (gentle bulge)
+  ctx.quadraticCurveTo(x+s*0.52, y+s*0.34, x, y+s*1.04);   // right edge to chin
+  ctx.quadraticCurveTo(x-s*0.52, y+s*0.34, x-s, y-s*0.70); // left edge back
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle=pale;   // eyes, no pupils
+  ctx.beginPath(); ctx.ellipse(x-s*0.42,y-s*0.16,cell*0.042,cell*0.058,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+s*0.42,y-s*0.16,cell*0.042,cell*0.058,0,0,Math.PI*2); ctx.fill();
+}
+function drawTreasure(c,r){
+  const [x,y]=center(c,r);
+  const tw=cell*0.105, ty=y-cell*0.155;  // table (flat top) half-width / height
+  const gw=cell*0.215, gy=y-cell*0.015;  // girdle (widest point)
+  const by=y+cell*0.23;                   // bottom point
+  ctx.fillStyle=cssVar('--treasure');
+  ctx.beginPath(); ctx.moveTo(x-tw,ty); ctx.lineTo(x+tw,ty); ctx.lineTo(x+gw,gy); ctx.lineTo(x,by); ctx.lineTo(x-gw,gy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(31,28,23,0.14)";  // shaded right facets for depth
+  ctx.beginPath(); ctx.moveTo(x,ty); ctx.lineTo(x+tw,ty); ctx.lineTo(x+gw,gy); ctx.lineTo(x,gy); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x,gy); ctx.lineTo(x+gw,gy); ctx.lineTo(x,by); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(31,28,23,0.4)"; ctx.lineWidth=Math.max(1,cell*0.018); ctx.lineJoin="round";
+  ctx.beginPath();
+  ctx.moveTo(x-tw,ty); ctx.lineTo(x+tw,ty); ctx.lineTo(x+gw,gy); ctx.lineTo(x,by); ctx.lineTo(x-gw,gy); ctx.closePath();
+  ctx.moveTo(x-tw,ty); ctx.lineTo(x-gw,gy); ctx.moveTo(x+tw,ty); ctx.lineTo(x+gw,gy);   // crown facets
+  ctx.moveTo(x-gw,gy); ctx.lineTo(x+gw,gy);                                              // girdle line
+  ctx.moveTo(x,ty); ctx.lineTo(x,by);                                                    // center facet
+  ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,0.85)";   // sparkle
+  ctx.beginPath(); ctx.ellipse(x-tw*0.4,ty+cell*0.05,cell*0.028,cell*0.05,0.35,0,Math.PI*2); ctx.fill();
+}
+
+/* ---- monster timing ----
+   Difficulty ramps across the week like a daily crossword: Monday easiest, Sunday hardest.
+   Higher scale = the monster accelerates faster and tops out faster. (random/custom = neutral 1.0) */
+const WEEKDAY_DIFF=[1.30,0.85,0.92,1.00,1.08,1.16,1.24];   // index by getDay(): Sun=0 (hardest) … Mon=1 (easiest) … Sat=6
+function monsterInterval(){
+  const e=(Date.now()-startTime)/1000;
+  const floor=Math.round(250-(speedScale-1)*120);          // hard days cap a little faster
+  return Math.max(floor, Math.round(720 - e*9*speedScale));
+}
+function scheduleMonster(){
+  monsterTimer=setTimeout(()=>{
+    if(state!=="playing") return;
+    monstersTick();
+    if(state==="playing") scheduleMonster();
+  }, monsterInterval());
+}
+const SHIFT_EVERY=6500;   // arcade shifting-walls cadence (ms)
+const SHIFT_MOVES=4;      // lockstep: shift every N player-moves
+function doShift(){
+  if(state!=="playing" || !ev.shift){ return; }
+  const opp={0:2,1:3,2:0,3:1};
+  let changes=0, tries=0;
+  while(changes<2 && tries<80){
+    tries++;
+    const c=Math.floor(shiftRng()*COLS), r=Math.floor(shiftRng()*ROWS), di=Math.floor(shiftRng()*4);
+    const [dc,dr,w,ow]=DIRS[di]; const nc=c+dc, nr=r+dr;
+    if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue;
+    if((c===player.c&&r===player.r)||(nc===player.c&&nr===player.r)) continue;
+    const a=cells[at(c,r)], b=cells[at(nc,nr)], was=a.walls[w];
+    const closing = !was;                                  // open -> wall
+    if(closing){ const dp=(cc,rr)=>Math.abs(cc-player.c)+Math.abs(rr-player.r); if(dp(c,r)<=2 || dp(nc,nr)<=2) continue; }   // don't wall you into a corner
+    a.walls[w]=!was; b.walls[ow]=!was;
+    const ok = bfsDist(player,exitCell)>=0
+      && openNeighbors(cells[at(player.c,player.r)]).length>=2
+      && monsters.every(m=>openNeighbors(cells[at(m.c,m.r)]).length>0)
+      && (!ev.treasure || hasTreasure || (treasure && bfsDist(player,treasure)>=0));
+    if(ok) changes++; else { a.walls[w]=was; b.walls[ow]=was; }
+  }
+  if(changes){ draw(); flash("the walls shift…"); }
+}
+function shiftWalls(){ doShift(); shiftTimer=setTimeout(shiftWalls, SHIFT_EVERY); }   // arcade loop
+function monstersTick(){
+  const now=Date.now();
+  if(!started) return;            // hunter holds until your first move (no penalty for studying the fog)
+  if(now<freezeUntil) return;
+  for(const m of monsters){
+    if(now<m.stunUntil) continue;
+    if(advanceMonster(m)) return;
+  }
+  updateThreat(); draw();
+}
+
+/* ---- game flow ----
+   modes: "daily" (track basic|special, date), "random" (seed), "custom" (seed+config) */
+/* ---- Stalk winnability: exact joint-state search (you vs a deterministic optimal hunter) ---- */
+let _seen=null, _gen=0, _field=null, winFallbackHS=0, dailyPar=null;
+// precomputed CSR adjacency for the (allocation-free) joint-state search — rebuilt once per maze in ensureWinnable
+let _adjHead=null, _adjList=null, _escDeadline=Infinity;
+const perfNow = (typeof performance!=="undefined" && performance.now) ? ()=>performance.now() : ()=>Date.now();
+function buildSimAdj(){
+  const NC=COLS*ROWS; _adjHead=new Int32Array(NC+1); let tot=0;
+  for(let i=0;i<NC;i++){ const cell=cells[i]; for(let di=0;di<4;di++){ const D=DIRS[di]; if(cell.walls[D[2]]) continue; const nc=cell.c+D[0],nr=cell.r+D[1]; if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue; tot++; } _adjHead[i+1]=tot; }
+  _adjList=new Int32Array(tot); let p=0;
+  for(let i=0;i<NC;i++){ const cell=cells[i]; for(let di=0;di<4;di++){ const D=DIRS[di]; if(cell.walls[D[2]]) continue; const nc=cell.c+D[0],nr=cell.r+D[1]; if(nc<0||nr<0||nc>=COLS||nr>=ROWS) continue; _adjList[p++]=at(nc,nr); } }
+}
+function bfsFieldAdj(startIdx){ const NC=COLS*ROWS, f=new Int32Array(NC).fill(-1); f[startIdx]=0; const q=[startIdx]; let h=0; while(h<q.length){ const cur=q[h++], d=f[cur]+1; for(let k=_adjHead[cur];k<_adjHead[cur+1];k++){ const ni=_adjList[k]; if(f[ni]<0){ f[ni]=d; q.push(ni); } } } return f; }
+function pfieldFor(pi){ let f=_field.get(pi); if(f) return f; f=bfsFieldAdj(pi); _field.set(pi,f); return f; }
+function fieldStep(from,f){ let best=from, bd=f[from]<0?1e9:f[from]; for(let k=_adjHead[from];k<_adjHead[from+1];k++){ const ni=_adjList[k], d=f[ni]; if(d>=0&&d<bd){bd=d;best=ni;} } return best; }
+function phaseStep(mi, tc, tr){ const mc=mi%COLS, mr=(mi-mc)/COLS; let best=mi, bd=Math.abs(mc-tc)+Math.abs(mr-tr); for(const[dc,dr] of [[0,-1],[0,1],[-1,0],[1,0]]){ const nc=mc+dc,nr=mr+dr; if(nc<0||nr<0||nc>=COLS||nr>=ROWS)continue; const d=Math.abs(nc-tc)+Math.abs(nr-tr); if(d<bd){bd=d;best=at(nc,nr);} } return best; }
+// Fairness baseline for proofs/par: an optimal, equal-speed, wall-respecting chaser (goblin model).
+// In-game ogre bursts and phantom phasing are absorbed by a larger starting distance, not modeled here
+// (a wall-ignoring chaser is uncatchable-by-evasion, so it can't anchor a guarantee).
+function hunterStep(mi, np, kind){ return fieldStep(mi, pfieldFor(np)); }
+// Reachability (fast DFS): can you escape the worst-case `kind` starting at (monC,monR)?
+function simEscape(monC, monR, kind){
+  const NC=COLS*ROWS, needT=!!(ev.treasure&&treasure);
+  const exitIdx=at(exitCell.c,exitCell.r), treIdx=needT?at(treasure.c,treasure.r):-1;
+  const startM=at(monC,monR), p0=at(player.c,player.r);
+  if(p0===startM) return false;
+  if(perfNow() > _escDeadline) return false;   // deadline already passed — don't churn the remaining candidates
+  _gen++; const seen=_seen, gen=_gen;
+  const startCode=(p0*NC+startM)*2+(needT?0:1);
+  const stack=[startCode]; seen[startCode]=gen; let budget=220000, sc=0;
+  while(stack.length){
+    if(--budget<0) return false;
+    if((++sc & 2047)===0 && perfNow() > _escDeadline) return false;
+    const code=stack.pop(), ht=code&1, rest=(code-ht)/2, mi=rest%NC, pi=(rest-mi)/NC;
+    for(let k=_adjHead[pi];k<_adjHead[pi+1];k++){
+      const np=_adjList[k]; if(np===mi) continue;
+      const nht=(!ht && np===treIdx)?1:ht;
+      if(np===exitIdx && nht) return true;
+      const nm=hunterStep(mi,np,kind); if(nm===np) continue;
+      const ncode=(np*NC+nm)*2+nht;
+      if(seen[ncode]!==gen){ seen[ncode]=gen; stack.push(ncode); }
+    }
+  }
+  return false;
+}
+// Par (BFS): fewest player-moves to escape the worst-case `kind`. This is the medal denominator,
+// so gold is achievable on every maze by construction. Infinity = couldn't prove within budget.
+function simPar(p0, monC, monR, kind){
+  const NC=COLS*ROWS, needT=!!(ev.treasure&&treasure);
+  const exitIdx=at(exitCell.c,exitCell.r), treIdx=needT?at(treasure.c,treasure.r):-1;
+  const startM=at(monC,monR);
+  if(p0===startM) return Infinity;
+  _gen++; const seen=_seen, gen=_gen;
+  const startCode=(p0*NC+startM)*2+(needT?0:1);
+  const q=[startCode], qd=[0]; let head=0; seen[startCode]=gen; let budget=1300000;
+  while(head<q.length){
+    if(--budget<0) return Infinity;
+    const code=q[head], depth=qd[head]; head++;
+    const ht=code&1, rest=(code-ht)/2, mi=rest%NC, pi=(rest-mi)/NC;
+    for(let k=_adjHead[pi];k<_adjHead[pi+1];k++){
+      const np=_adjList[k]; if(np===mi) continue;
+      const nht=(!ht && np===treIdx)?1:ht;
+      if(np===exitIdx && nht) return depth+1;
+      const nm=hunterStep(mi,np,kind); if(nm===np) continue;
+      const ncode=(np*NC+nm)*2+nht;
+      if(seen[ncode]!==gen){ seen[ncode]=gen; q.push(ncode); qd.push(depth+1); }
+    }
+  }
+  return Infinity;
+}
+// Put the player at a random cell of the 2×2 lair (called before items/treasure so layout stays consistent).
+function placeLairPlayer(rng,room){
+  const lc=[[room.rx,room.ry],[room.rx+1,room.ry],[room.rx,room.ry+1],[room.rx+1,room.ry+1]];
+  const p=lc[Math.floor(rng()*lc.length)]; player={c:p[0],r:p[1]};
+}
+// Finalize the Daily start: hunter shares the lair at distance 2 (3 vs ogre), randomized; prove escapable; then par.
+function ensureWinnable(rng,room,occ){
+  const NC=COLS*ROWS, need=NC*NC*2;
+  if(!_seen || _seen.length<need) _seen=new Int32Array(need);
+  _field=new Map(); winFallbackHS=0; dailyPar=null;
+  buildSimAdj();
+  _escDeadline = perfNow() + 140;   // total wall-clock budget for escapability probes — bounds click latency on pathological mazes
+  const m=monsters[0];
+  const d=(m.kind==="ogre"||m.kind==="phantom")?3:2;       // ogre/phantom (movement tricks) get one more cell of safety
+  const field=bfsField(player);
+  const exclude=(c)=> occ.has(c.c+","+c.r) || (c.c===exitCell.c&&c.r===exitCell.r) || (trapExit&&c.c===trapExit.c&&c.r===trapExit.r) || (c.c===player.c&&c.r===player.r);
+  // candidate lair-start cells at the target distance (then ±1 as relaxation), shuffled
+  const atDist=(dd)=>{ const a=cells.filter(c=>field[at(c.c,c.r)]===dd && !exclude(c)); for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+  let placed=false;
+  // 1) the lair band: target distance first, then ±1, randomized
+  for(const dd of [d, d===3?2:3, d+1, d-1]){
+    if(dd<1) continue;
+    for(const c of atDist(dd)){ _field=new Map(); m.c=c.c; m.r=c.r; if(simEscape(c.c,c.r,m.kind)){ placed=true; break; } }
+    if(placed) break;
+  }
+  // 2) graceful degradation: walk outward and take the NEAREST escapable cell (stay close to the lair, no teleport)
+  if(!placed){
+    const order=cells.filter(c=>!exclude(c) && field[at(c.c,c.r)]>=2).sort((a,b)=>field[at(a.c,a.r)]-field[at(b.c,b.r)]);
+    for(const c of order){ _field=new Map(); m.c=c.c; m.r=c.r; if(simEscape(c.c,c.r,m.kind)){ placed=true; break; } }
+  }
+  // 3) last resort (pathological maze): farthest spot + a head-start safety net so it's still beatable
+  if(!placed){
+    const dE=bfsField(exitCell);
+    const cand=cells.filter(c=>!exclude(c) && field[at(c.c,c.r)]>=0)
+                    .sort((a,b)=>(dE[at(b.c,b.r)]+field[at(b.c,b.r)])-(dE[at(a.c,a.r)]+field[at(a.c,a.r)]));
+    if(cand.length){ m.c=cand[0].c; m.r=cand[0].r; winFallbackHS=bfsDist(player,exitCell)+2; }
+  }
+  _field=new Map();
+  // par (the medal denominator) is computed off the click path by scheduleDailyPar() so a heavy maze never freezes the UI
+}
+let _parGen=0;
+function scheduleDailyPar(){
+  const NC=COLS*ROWS; if(NC>900) return;                       // very big mazes keep the static optimum (full par search too heavy)
+  const myGen=_parGen, p0=at(player.c,player.r), m=monsters[0], mc=m.c, mr=m.r, kind=m.kind;
+  setTimeout(()=>{
+    if(myGen!==_parGen || currentMode!=="daily") return;       // a newer game started — abandon
+    _field=new Map();
+    const par=simPar(p0,mc,mr,kind);
+    if(myGen!==_parGen || currentMode!=="daily") return;
+    if(isFinite(par)){ dailyPar=par; medalPar=par; const el=document.getElementById("par"); if(el) el.textContent=String(par); }
+  }, 0);
+}
+
+function startGame(mode,date,seedOverride,track,config){
+  currentMode=mode;
+  _parGen++;                                   // cancel any par computation still pending from a previous game
+  currentDate=(mode==="daily")?date:null;
+  if(mode==="daily") currentTrack="daily";
+  currentConfig=(mode==="custom"||mode==="leisure")?config:null;
+  currentSkin = (mode==="custom" && config && config.skin && config.skin!=="auto")
+    ? config.skin
+    : holidaySkinForDate((mode==="daily") ? parseKey(date) : new Date());   // daily uses the puzzle's date; others use today
+  currentSeed = (mode==="daily") ? seedForDate(date) : (seedOverride!=null?seedOverride:Math.floor(Math.random()*1e9));
+  const rng=mulberry32(currentSeed);
+  currentIssue=(mode==="daily")?issueForDate(parseKey(date)):null;
+  caughtBy="goblin";
+  lockstep = (mode==="daily" || mode==="tutorial" || mode==="leisure");     // Daily/Tutorial/Leisure are turn-based
+  const noMonster = (mode==="leisure") || (mode==="custom" && config && config.kind==="none");   // peaceful: no hunter at all
+  const wd = (mode==="daily") ? parseKey(date).getDay() : null;
+  speedScale = 1.0;                                       // lockstep ignores speed; arcade uses 1.0 baseline
+  const genTrack = (mode==="daily") ? "daily" : "special";
+  let genWd = wd;                                          // weekday used for monster/event weighting
+
+  // events + size by mode (size pickers give ROWS; COLS derived for landscape)
+  const setDims=(rows)=>{ ROWS=Math.max(7,rows); COLS=Math.max(ROWS, Math.min(40, Math.round(ROWS*ASPECT))); };
+  if(mode==="custom" || mode==="leisure"){
+    ev={...emptyFlags(), ...config.flags};
+    if(mode==="leisure"){ ev.trap=false; ev.treasure=false; ev.infestation=false; }   // leisure keeps torch/evershift flavor, drops exit/monster mechanics
+    setDims(config.size);
+  } else if(mode==="tutorial"){
+    ev=emptyFlags(); setDims(9);
+  } else if(mode==="daily"){                              // ONE puzzle/day, ramps Mon→Sun
+    ev=rollDailyEvents(rng, wd);
+    setDims(rollDailySize(rng, wd));
+  } else {                                                // arcade random — full spectrum surprise
+    genWd = Math.floor(rng()*7);                          // a random "weekday flavor": easy → brutal
+    ev=rollSpecialEvents(rng, genWd);
+    setDims(ev.giant ? pickGiantSize(rng) : pickSizeSpecial(rng, genWd));
+  }
+
+  genMaze(rng); braid(rng, (mode==="random"||mode==="custom"||mode==="leisure")?1.3:1);   // Arcade/Leisure: more loops
+  exitCell=carveExitOn(rng,null);
+  trapExit=ev.trap?carveExitOn(rng,exitCell):null; if(trapExit) trapExit.sprung=false;
+  const room=placeRoom(rng);
+  carveRoomAt(room.rx,room.ry);
+  ensureStartExits(rng,room.rx,room.ry);   // >=3 mouths out of the lair (the 2×2 itself is a loop)
+  monsters = noMonster ? [] : [{c:room.rx+1,r:room.ry+1,stunUntil:0,stunTurns:0}];
+  if(noMonster){} else if(mode==="tutorial") monsters[0].kind="beast"; else assignKind(monsters[0],rng,genTrack,genWd);
+  if(!noMonster && mode==="custom" && config.kind && config.kind!=="auto") monsters[0].kind=config.kind;   // know the kind before placing
+  if(mode==="daily"){                        // Daily: you and the hunter wake in the lair together (hunter finalized in ensureWinnable)
+    placeLairPlayer(rng,room);
+    monsters[0].c = (player.c===room.rx?room.rx+1:room.rx); monsters[0].r=(player.r===room.ry?room.ry+1:room.ry);   // provisional, ≠ you
+  } else if(mode==="tutorial"){              // tutorial: keep the gentle far start
+    player={c:room.rx,r:room.ry};
+    const mo=placeFarFrom(rng,player,0.34,new Set([player.c+","+player.r, exitCell.c+","+exitCell.r]),true); monsters[0].c=mo.c; monsters[0].r=mo.r;
+  } else {                                   // arcade: hunter at the lair edge, real-time chase
+    player={c:room.rx,r:room.ry};
+  }
+  if(mode==="random") ensureEscapeRedundancy(rng, at(player.c,player.r), at(exitCell.c,exitCell.r));   // never let one camper seal the only route
+
+  const occ=new Set([player.c+","+player.r, exitCell.c+","+exitCell.r]);
+  if(trapExit) occ.add(trapExit.c+","+trapExit.r);
+  monsters.forEach(m=>occ.add(m.c+","+m.r));
+  if(ev.infestation && !noMonster){
+    const m2=placeFarFrom(rng,player,0.5,occ,false,exitCell,0.33); const M2={c:m2.c,r:m2.r,stunUntil:0,stunTurns:0}; assignKind(M2,rng,genTrack,genWd); monsters.push(M2); occ.add(m2.c+","+m2.r);
+    if(rng()<(mode==="random"?0.15:THIRD_MONSTER_CHANCE)){ const m3=placeFarFrom(rng,player,0.4,occ,false,exitCell,0.33); const M3={c:m3.c,r:m3.r,stunUntil:0,stunTurns:0}; assignKind(M3,rng,genTrack,genWd); monsters.push(M3); occ.add(m3.c+","+m3.r); }
+  }
+  if(mode==="custom" && config.kind && config.kind!=="auto") monsters.forEach(m=>m.kind=config.kind);  // forced personality (extra monsters too)
+  lastDir=[0,0];
+  trail=[{c:player.c,r:player.r}]; caughtAt=null;
+  treasure=null; hasTreasure=false;
+  if(ev.treasure){ const b=placeFarFrom(rng,player,0.3,occ,true); treasure={c:b.c,r:b.r}; occ.add(b.c+","+b.r); }
+
+  // items: tied to difficulty (relief on hard mazes), or custom-specified
+  const monsterCount=Math.max(1,monsters.length);
+  let itemPlan;
+  if(mode==="custom" || mode==="leisure"){ itemPlan=Object.assign({mask:false,tnt:false,shovel:false}, config.items||{}); }
+  else { const baseD=difficultyOf({size:Math.round((COLS+ROWS)/2),kind:(monsters[0]?monsters[0].kind:"none"),monsterCount,events:ev,speedScale,items:{}});
+         itemPlan=rollItems(rng, baseD, {size:Math.round((COLS+ROWS)/2),kind:monsters[0].kind,monsterCount,events:ev}, (mode==="random")?1.3:1); }   // Arcade: a touch more relief
+  placeItems(rng,occ,itemPlan);
+  winFallbackHS=0; dailyPar=null;
+  if(mode==="daily") ensureWinnable(rng,room,occ);   // lair-together start + escapability proof + par
+
+  optimal = (ev.treasure && treasure) ? bfsDist(player,treasure)+bfsDist(treasure,exitCell) : bfsDist(player,exitCell);
+  medalPar = (mode==="daily" && dailyPar!=null) ? dailyPar : optimal;   // medals score against the achievable optimum
+  const monSlack = 1 + 0.25*Math.max(0,monsters.length-1);   // each extra monster forces detours — give a little more time for gold
+  parSecs = Math.max(1, Math.round(optimal*SEC_PER_MOVE*monSlack));
+  const rawDiff = difficultyOf({size:Math.round((COLS+ROWS)/2),kind:(monsters[0]?monsters[0].kind:"none"),monsterCount,events:ev,speedScale,items:itemPlan});
+  // Honesty: a maze can't be labelled harder than its solve length supports — no "Hard" 2-second escapes.
+  dailyDifficulty = Math.min(rawDiff, Math.round(8 + optimal*2.0));
+
+  freezeUntil=0; sprintUntil=0; glueUntil=0; masks=0; portalCD=null; threat=99;
+  painted = (mode==="leisure") ? new Map() : null; paintTotal = COLS*ROWS;
+  if(mode==="leisure"){ paintCell(player.c,player.r); }
+  moves=0; state="playing"; started=!lockstep;   // Arcade (timer-scored) starts immediately; Stalk waits for your first move
+  setText("moves","0"); setText("status",mode==="leisure"?"dancing":"running"); setText("time","0:00");
+  if(mode==="daily"){ setText("parLabel","PAR"); setText("par",String(medalPar)); }   // move-par up top; no target time on Daily
+  else if(mode==="leisure"){ setText("parLabel","GROOVY"); setText("par",(painted?Math.round(100*painted.size/Math.max(1,paintTotal)):0)+"%"); }
+  else { setText("parLabel","TARGET"); setText("par",fmtTime(parSecs)); }
+  { const ro=document.getElementById("readout"); if(ro) ro.style.gridTemplateColumns=(mode==="leisure")?"repeat(2,1fr)":"";
+    const mp=document.getElementById("movesPill"), tp=document.getElementById("timePill");
+    if(mp) mp.style.display=(mode==="leisure")?"none":""; if(tp) tp.style.display=(mode==="leisure")?"none":""; }
+  setText("effects",""); setCaption(); updateNav();
+  verdict.className="verdict";
+  document.getElementById("share").style.display="none";
+  document.getElementById("sharebox").style.display="none";
+
+  startTime=Date.now();
+  moveCount=0; trapBonus=0;
+  headStart = (mode==="daily") ? Math.max(DAILY_GRACE, winFallbackHS) : (mode==="leisure") ? 0 : (lockstep ? Math.max(Math.round((COLS+ROWS)/2*0.3), winFallbackHS) : 0);   // Daily: short grace; Tutorial: longer; Leisure: none.
+  shiftRng = ev.shift ? mulberry32((currentSeed^0x5f3759df)>>>0) : null;
+  clearInterval(timerId); clearTimeout(monsterTimer); clearTimeout(shiftTimer);
+  if(lockstep){
+    monRng = mulberry32((currentSeed^0x6d2b79f5)>>>0);   // seeded -> identical for everyone (fair daily)
+    timerId=setInterval(tick,250);                        // clock display only; monsters move on your moves
+  } else {
+    monRng=null;
+    timerId=setInterval(tick,250);
+    const grace = Math.round(Math.max(700, 2000 - dailyDifficulty*22));   // harder mazes give the hunter less of a free head start
+    monsterTimer=setTimeout(()=>{ if(state==="playing") scheduleMonster(); }, grace);
+    if(ev.shift) shiftTimer=setTimeout(shiftWalls, SHIFT_EVERY);
+  }
+
+  fitCanvas(); canvas.focus();
+  if(mode==="daily") scheduleDailyPar();   // compute the par medal-denominator in the background (maze is fogged until first move)
+}
+function dailyState(dk){ let s; try{s=JSON.parse(rawGet("etm.try."+dk));}catch(e){s=null;} return s||{tries:0,won:false,bestMoves:null,medal:null}; }
+function saveDailyState(dk,s){ rawSet("etm.try."+dk, JSON.stringify(s)); }
+function playDaily(){ startGame("daily", dateKey(), null, "daily"); }   // infinite attempts — always playable
+function playArchive(dk){
+  // past dailies are replayable freely (practice, non-scoring)
+  startGame("daily", dk, null, "daily");
+}
+const playRandom = ()=> startGame("random", null);
+const playCustom = cfg => startGame("custom", null, null, null, cfg);
+const playLeisure = cfg => startGame("leisure", null, null, null, cfg);
+const playTutorial = ()=> startGame("tutorial", null);
+function replayCurrent(){
+  if(currentMode==="random") startGame("random", null, currentSeed);
+  else if(currentMode==="custom") startGame("custom", null, currentSeed, null, currentConfig);
+  else if(currentMode==="leisure") startGame("leisure", null, currentSeed, null, currentConfig);
+  else if(currentMode==="tutorial") startGame("tutorial", null);
+  else startGame("daily", currentDate, null, "daily");
+}
+const isToday = ()=> currentMode==="daily" && currentDate===dateKey();
+function updateNav(){
+  const replayBtn=document.getElementById("replay");
+  replayBtn.textContent = (currentMode==="daily" && isToday()) ? "Try again" : (currentMode==="tutorial" ? "Restart" : "Replay maze");
+  const show=(id,on)=>{ const e=document.getElementById(id); if(e) e.style.display=on?"inline-block":"none"; };
+  const arcade=(currentMode==="random"||currentMode==="custom"||currentMode==="leisure");
+  show("random", arcade);
+  show("customBtn", arcade);
+  show("linkBtn", arcade && currentMode!=="leisure");
+  { const rnd=document.getElementById("random"); if(rnd) rnd.textContent=(currentMode==="leisure")?"New maze":"New random";
+    const cst=document.getElementById("customBtn"); if(cst) cst.textContent=(currentMode==="leisure")?"Options":"Custom"; }
+  show("archiveBtn", currentMode==="daily");
+  const statsEl=document.getElementById("stats"); if(statsEl) statsEl.style.display = (currentMode==="daily")?"":"none";   // streak/medals/Today are Daily-only furniture
+  show("todayBtn", currentMode==="daily" && !isToday());
+  show("trailBtn", currentMode!=="tutorial");   // tutorial forces the trail on, so no toggle
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab===currentTab));
+}
+
+function setCaption(){
+  const el=document.getElementById("caption");
+  const evs=activeEvents(ev);
+  const tag = evs.length ? ' &middot; <span class="evt">'+evs.map(e=>EVENT_LABEL[e]).join(" + ")+'</span>' : '';
+  const kinds=[...new Set(monsters.map(m=>m.kind))];
+  const monTag = kinds.length ? ' &middot; <span class="mon">✦ '+kinds.map(k=>KIND_LABEL[k]).join(", ")+'</span>' : '';
+  const diff = ' &middot; <span class="diff" title="difficulty '+Math.max(0,Math.round(dailyDifficulty))+'">'+diffDots(dailyDifficulty)+'</span>';
+  const db=document.getElementById("diffBadge"); if(db) db.innerHTML="Difficulty "+diffDots(dailyDifficulty)+" &middot; "+diffTier(dailyDifficulty);
+  if(currentMode==="leisure"){ el.innerHTML="DISCO &mdash; BOOGIE &mdash; <b>"+COLS+"×"+ROWS+"</b>"+tag; return; }
+  if(currentMode==="random"){ el.innerHTML="ARCADE &mdash; RANDOM &mdash; <b>"+COLS+"×"+ROWS+"</b>"+tag+monTag+diff; return; }
+  if(currentMode==="custom"){ el.innerHTML="ARCADE &mdash; CUSTOM &mdash; <b>"+COLS+"×"+ROWS+"</b>"+tag+monTag+diff; return; }
+  if(currentMode==="tutorial"){ el.innerHTML="TUTORIAL &mdash; learn the escape"; return; }
+  const dow=["SUN","MON","TUE","WED","THU","FRI","SAT"][parseKey(currentDate).getDay()];
+  const dwd=parseKey(currentDate).getDay();
+  const ddiff = ' &middot; <span class="diff" title="difficulty '+Math.max(0,Math.round(dailyDifficulty))+'">'+dailyDots(dwd)+'</span>';
+  el.innerHTML="DAILY &middot; NO. "+String(currentIssue).padStart(3,"0")+" &middot; "+dow+" "+fmtDateShort(parseKey(currentDate)).toUpperCase()+" &mdash; <b>"+COLS+"×"+ROWS+"</b>"+tag+monTag+ddiff;
+}
+function tick(){
+  if(state!=="playing") return;
+  setText("time", started ? fmtTime(Math.floor((Date.now()-startTime)/1000)) : "0:00");
+  updateEffects();
+}
+function updateEffects(){
+  const now=Date.now(); const p=[];
+  if(now<glueUntil) p.push("⌧ stuck "+Math.ceil((glueUntil-now)/1000)+"s");
+  if(ev.treasure) p.push(hasTreasure?"✓ treasure secured":"○ find the treasure");
+  setText("effects", p.join("    "));
+}
+function updateThreat(){let t=99;for(const m of monsters){const d=bfsDist(player,{c:m.c,r:m.r});if(d>=0&&d<t)t=d;}threat=t;}
+
+function tryMove(dc,dr){
+  if(state!=="playing") return;
+  if(!lockstep && Date.now()<glueUntil) return;    // arcade trap glue
+  if(!step(dc,dr)) return;
+  if(!started){ started=true; startTime=Date.now(); }   // clock + hunter wake on your first move
+  if(lockstep){ if(state==="playing") lockstepTurn(); }
+  else if(Date.now()<sprintUntil && Date.now()>=glueUntil) step(dc,dr);
+}
+function lockstepTurn(){               // monsters respond one step per your step (deterministic, equal speed)
+  moveCount++;
+  if(moveCount<=headStart){           // the beast still slumbers — your head start to flee the lair
+    if(ev.shift && moveCount%SHIFT_MOVES===0) doShift();
+    updateThreat(); updateEffects(); draw(); return;
+  }
+  let extra=trapBonus; trapBonus=0;
+  for(let t=0; t<1+extra && state==="playing"; t++){
+    for(const m of monsters){
+      if(m.stunTurns>0){ m.stunTurns--; continue; }
+      if(advanceMonster(m)) return;
+    }
+  }
+  if(ev.shift && moveCount%SHIFT_MOVES===0) doShift();
+  updateThreat(); updateEffects(); draw();
+}
+function step(dc,dr){
+  const here=cells[at(player.c,player.r)];
+  const w = dc===0 ? (dr<0?0:2) : (dc<0?3:1);
+  if(here.walls[w]) return false;
+  const nc=player.c+dc, nr=player.r+dr;
+  if(nc<0||nr<0||nc>=COLS||nr>=ROWS) return false;     // never step out through a border gap (real exit or trap)
+  player.c=nc; player.r=nr; lastDir=[dc,dr]; moves++; setText("moves",String(moves));
+  trail.push({c:player.c,r:player.r});
+  onEnterCell();
+  return state==="playing";
+}
+function paintCell(c,r){
+  if(!painted) return;
+  const i=at(c,r); if(i<0||painted.has(i)) return;
+  painted.set(i,(painted.size*47)%360);   // cycle hue -> colorful mosaic
+}
+function updatePaint(){
+  if(currentMode!=="leisure"||!painted) return;
+  paintCell(player.c,player.r);
+  setText("par", Math.round(100*painted.size/paintTotal)+"%");
+  if(painted.size>=paintTotal && state==="playing"){ setText("status","done"); end(true); }
+}
+function onEnterCell(){
+  for(const p of pickups){ if(p.type!=="tunnel" && !p.taken && p.c===player.c && p.r===player.r){ p.taken=true; collect(p); } }
+  const tun=pickups.find(p=>p.type==="tunnel" && p.c===player.c && p.r===player.r);   // reusable holes
+  if(tun){
+    if(!(portalCD && portalCD.c===player.c && portalCD.r===player.r)){
+      player.c=tun.to.c; player.r=tun.to.r; lastDir=[0,0]; portalCD={c:player.c,r:player.r};
+      trail.push({c:player.c,r:player.r});
+      flash("tunnel!"); updateEffects();
+    }
+  } else portalCD=null;   // stepped off any hole -> re-arm
+  if(treasure && player.c===treasure.c && player.r===treasure.r){ hasTreasure=true; treasure=null; flash("treasure!"); updateEffects(); }
+  if(trapExit && !trapExit.sprung && player.c===trapExit.c && player.r===trapExit.r){
+    trapExit.sprung=true; flash("TRAPPED! You're running out of time"); updateEffects();
+    if(lockstep) trapBonus=2; else glueUntil=Date.now()+1600;
+  }
+  if(currentMode!=="leisure" && player.c===exitCell.c && player.r===exitCell.r){
+    if(ev.treasure && !hasTreasure) flash("grab the treasure first");
+    else return end(true);
+  }
+  for(const m of monsters){ if(m.c===player.c && m.r===player.r){ if(collide(m)) return; } }
+  if(currentMode==="leisure") updatePaint();
+  updateThreat(); draw();
+}
+function collect(p){
+  const type=p.type;
+  if(type==="mask"){ masks++; updateEffects(); flash("mask!"); return; }
+  if(type==="tnt"){ explodeWalls(player.c,player.r); flash("boom — walls blasted!"); updateEffects(); draw(); return; }
+  if(type==="shovel"){
+    pickups.push({c:p.c,r:p.r,type:"tunnel",taken:false,to:{c:p.dig.c,r:p.dig.r}});
+    pickups.push({c:p.dig.c,r:p.dig.r,type:"tunnel",taken:false,to:{c:p.c,r:p.r}});
+    portalCD={c:player.c,r:player.r};   // don't teleport on the dig itself
+    flash("dug a tunnel!"); updateEffects(); draw(); return;
+  }
+}
+function collide(m){
+  if(masks>0){ masks--; if(lockstep) m.stunTurns=3; else m.stunUntil=Date.now()+2500; updateEffects(); flash("slipped past!"); return false; }
+  caughtBy=m.kind||"goblin"; caughtAt={c:player.c,r:player.r}; end(false); return true;
+}
+const SEC_PER_MOVE=0.3;
+function medalFor(timeSecs,par){const r=timeSecs/Math.max(1,par); return r<=1.0?"gold":r<=1.6?"silver":"bronze";}   // Arcade: by time vs par
+function effMedal(moves,par,mc){ const slack=1+0.5*(Math.max(1,mc||1)-1); const r=moves/Math.max(1,par); return r<=1.35*slack?"gold":r<=1.85*slack?"silver":r<=2.75*slack?"bronze":"completed"; }  // Daily: moves vs achievable par (looser per extra hunter)
+const MEDAL_RANK={completed:1,bronze:2,silver:3,gold:4};
+const MEDAL_GLYPH={gold:"●",silver:"●",bronze:"●",completed:"✓"};
+function end(won){
+  state=won?"won":"lost";
+  clearInterval(timerId); clearTimeout(monsterTimer); clearTimeout(shiftTimer);
+  const elapsed=(Date.now()-startTime)/1000, secs=Math.floor(elapsed);
+
+  if(currentMode==="leisure"){
+    setText("status","groovy"); setText("par","100%");
+    verdict.className="verdict show escaped";
+    document.getElementById("verdictText").textContent="GROOVY!";
+    const ml=document.getElementById("medal"); ml.textContent="";
+    document.getElementById("share").style.display="none";
+    draw();
+    return;
+  }
+
+  // ---- DAILY (Stalk): infinite attempts, scored by efficiency (moves vs optimal); your best run counts ----
+  if(currentMode==="daily" && isToday()){
+    const dk=currentDate, ds=dailyState(dk);
+    ds.tries=(ds.tries||0)+1;
+    const ml=document.getElementById("medal");
+    if(won){
+      const isBest = ds.bestMoves==null || moves<ds.bestMoves;
+      if(isBest) ds.bestMoves=moves;
+      const isBestTime = ds.bestSecs==null || secs<ds.bestSecs;
+      if(isBestTime) ds.bestSecs=secs;                       // personal-best time, today only (the retry challenge)
+      ds.won=true; ds.medal=effMedal(ds.bestMoves, medalPar, monsters.length);   // medal still rewards efficient (par-move) escapes
+      saveDailyState(dk,ds);
+      recordDailyEnd(dk,true,ds.medal,ds.bestMoves);
+      verdict.className="verdict show escaped";
+      document.getElementById("verdictText").textContent="ESCAPED";
+      const note=(isBestTime && ds.tries>1)?"  ·  new best time":"";
+      ml.textContent=MEDAL_GLYPH[ds.medal]+" "+ds.medal.toUpperCase()+note;   // just the medal earned
+      ml.style.color = ds.medal==="completed"?"var(--ink-soft)":"var(--"+ds.medal+")";
+      setText("status","escaped");
+      lastResult={mode:"daily",issue:currentIssue,size:COLS+"×"+ROWS,moves,medal:ds.medal,best:ds.bestMoves,secs:ds.bestSecs,won:true,events:activeEvents(ev),monsters:[...new Set(monsters.map(m=>m.kind))]};
+      document.getElementById("share").style.display="inline-block";
+    } else {
+      saveDailyState(dk,ds);
+      verdict.className="verdict show caught";
+      document.getElementById("verdictText").textContent="CAPTURED";
+      ml.textContent = ds.won ? "already escaped today — chase a cleaner run" : "captured — same maze, try again";
+      ml.style.color="var(--ink-soft)";
+      setText("status","captured");
+      document.getElementById("share").style.display = ds.won ? "inline-block" : "none";
+    }
+    renderStats(); if(archiveOpen) buildArchive(); updateNav(); draw();
+    return;
+  }
+
+  // ---- ARCADE / CUSTOM / past-daily replay ----
+  if(currentMode==="daily"){   // past daily = practice, efficiency-scored, doesn't touch today's streak
+    const medal=won?effMedal(moves,medalPar,monsters.length):null;
+    setText("status",won?"escaped":"captured");
+    verdict.className="verdict show "+(won?"escaped":"caught");
+    document.getElementById("verdictText").textContent=won?"ESCAPED":"CAPTURED";
+    const ml=document.getElementById("medal");
+    if(won){ ml.textContent=MEDAL_GLYPH[medal]+" "+medal.toUpperCase(); ml.style.color=medal==="completed"?"var(--ink-soft)":"var(--"+medal+")"; recordDailyEnd(currentDate,false,medal,moves); lastResult={mode:"daily",issue:currentIssue,size:COLS+"×"+ROWS,moves,medal,best:moves,won:true,events:activeEvents(ev),monsters:[...new Set(monsters.map(m=>m.kind))]}; document.getElementById("share").style.display="inline-block"; }
+    else ml.textContent="";
+    renderStats(); if(archiveOpen) buildArchive(); draw();
+    return;
+  }
+  const medal=won?medalFor(elapsed,parSecs):null;   // Arcade (RFYL): by time
+  setText("status",won?"escaped":"captured");
+  verdict.className="verdict show "+(won?"escaped":"caught");
+  document.getElementById("verdictText").textContent=won?"ESCAPED":"CAPTURED";
+  const ml=document.getElementById("medal");
+  if(won){ ml.textContent="● "+medal.toUpperCase()+" — "+fmtTime(secs); ml.style.color="var(--"+medal+")"; }
+  else ml.textContent="";
+  if(won && currentMode!=="tutorial"){ lastResult={mode:currentMode,issue:currentIssue,size:COLS+"×"+ROWS,secs,moves,medal,par:parSecs,won:true,events:activeEvents(ev),monsters:[...new Set(monsters.map(m=>m.kind))]}; document.getElementById("share").style.display="inline-block"; }
+  renderStats(); if(archiveOpen) buildArchive();
+  draw();
+}
+
+/* ---- stats ---- */
+const mem={};
+function rawGet(k){try{return localStorage.getItem(k);}catch(e){return (k in mem)?mem[k]:null;}}
+function rawSet(k,v){try{localStorage.setItem(k,v);}catch(e){mem[k]=v;}}
+function loadStats(track){let s;try{s=JSON.parse(rawGet("etm.stats."+track));}catch(e){s=null;} s=s||{}; if(!s.days)s.days={}; return s;}
+function saveStats(track,s){rawSet("etm.stats."+track,JSON.stringify(s));}
+function aggregate(s){const medals={gold:0,silver:0,bronze:0,completed:0};let solved=0;for(const k in s.days){const d=s.days[k];if(d.solved){solved++;if(d.medal&&medals[d.medal]!=null)medals[d.medal]++;}}return {solved,medals};}
+function recordDailyEnd(date,today,medal,moves){
+  const s=loadStats("daily");
+  const day=s.days[date]||{solved:false,attempts:0};
+  day.attempts=(day.attempts||0)+1; day.solved=true;
+  if(day.moves==null||moves<day.moves) day.moves=moves;
+  if(medal&&(!day.medal||MEDAL_RANK[medal]>MEDAL_RANK[day.medal])) day.medal=medal;
+  s.days[date]=day;
+  if(today && s.lastWin!==date){ s.streak=(s.lastWin===dateKey(-1))?(s.streak||0)+1:1; s.lastWin=date; s.bestStreak=Math.max(s.bestStreak||0,s.streak); }
+  saveStats("daily",s);
+}
+function streakShown(s){let v=s.streak||0; if(s.lastWin!==dateKey()&&s.lastWin!==dateKey(-1))v=0; return v;}
+function renderStats(){
+  const s=loadStats("daily"), ag=aggregate(s);
+  setText("stStreak",String(streakShown(s)));
+  setText("stBest",String(s.bestStreak||0));
+  const md=document.getElementById("stMedals");
+  if(md) md.innerHTML='<span style="color:var(--gold)">●'+ag.medals.gold+'</span> <span style="color:var(--silver)">●'+ag.medals.silver+'</span> <span style="color:var(--bronze)">●'+ag.medals.bronze+'</span>';
+  const t=document.getElementById("stToday");
+  const ds=dailyState(dateKey());
+  if(ds.won){ t.textContent="Today: "+ds.medal.toUpperCase()+(ds.bestSecs!=null?" · best "+fmtTime(ds.bestSecs):""); t.className="stat today done"; }
+  else if(ds.tries>0){ t.textContent="Today: keep trying"; t.className="stat today"; }
+  else { t.textContent="Today: not yet"; t.className="stat today"; }
+}
+
+/* ---- archive ---- */
+function buildArchive(){
+  const track="daily", s=loadStats(track), today=dateKey();
+  document.getElementById("archiveTitle").textContent="PAST DAILIES";
+  let d=parseKey(today), html="";
+  while(d>=LAUNCH){
+    const dk=keyOfDate(d), issue=issueForDate(d), rec=s.days[dk], isTodayRow=(dk===today);
+    const tags=activeEvents(eventFlagsForDate(track,dk)).map(e=>'<span class="tag">'+EVENT_TAG[e]+'</span>').join(" ");
+    let badge,cls;
+    if(rec&&rec.solved){badge="escaped"+(rec.medal?" "+MEDAL_GLYPH[rec.medal]+" "+rec.medal:"");cls="ok";}
+    else if(isTodayRow){badge="play ▶";cls="today";}
+    else if(rec){badge="retry ▶";cls="miss";}
+    else {badge="play ▶";cls="";}
+    const mc=(rec&&rec.medal&&rec.medal!=="completed")?' style="color:var(--'+rec.medal+')"':'';
+    html+='<button class="arow '+cls+'" data-date="'+dk+'"><span class="l">No. '+String(issue).padStart(3,"0")+' &middot; '+fmtDateShort(d)+(isTodayRow?" &middot; today":"")+' '+tags+'</span><em'+mc+'>'+badge+'</em></button>';
+    d.setDate(d.getDate()-1);
+  }
+  document.getElementById("archiveList").innerHTML=html;
+}
+function toggleArchive(show){
+  archiveOpen=(show==null)?!archiveOpen:show;
+  const el=document.getElementById("archive");
+  if(archiveOpen){ if(currentMode==="daily") archiveTrack=currentTrack; buildArchive(); el.classList.add("open"); } else el.classList.remove("open");
+}
+
+/* ---- share + maze links ---- */
+function encodeConfig(cfg){
+  const flagbits=["trap","infestation","treasure","shift","torch"].map(f=>cfg.flags[f]?1:0).join("");
+  const itembits=["mask","shovel","tnt"].map(f=>(cfg.items&&cfg.items[f])?1:0).join("");
+  const kinds=["auto","beast","goblin","ogre","phantom"];
+  const skinIdx=Math.max(0,PLAYER_SKINS.indexOf(cfg.skin&&cfg.skin!=="auto"?cfg.skin:"default"));
+  const base=cfg.size+"-"+flagbits+itembits+"-"+Math.max(0,kinds.indexOf(cfg.kind||"auto"));
+  return skinIdx>0 ? base+"-"+skinIdx : base;   // skin only appended when non-default (keeps old links short/valid)
+}
+function decodeConfig(code){
+  try{
+    const [sz,bits,ki,sk]=code.split("-");
+    const order=["trap","infestation","treasure","shift","torch"], flags=emptyFlags();
+    order.forEach((f,i)=>{ if(bits[i]==="1") flags[f]=true; });
+    const iorder=["mask","shovel","tnt"], items={mask:false,shovel:false,tnt:false};
+    iorder.forEach((f,i)=>{ if(bits[5+i]==="1") items[f]=true; });
+    const kinds=["auto","beast","goblin","ogre","phantom"];
+    const skin=(sk!=null)?(PLAYER_SKINS[parseInt(sk,10)]||"default"):"default";
+    return {size:Math.max(8,Math.min(40,parseInt(sz,10)||21)), flags, items, kind:kinds[parseInt(ki,10)]||"auto", skin:(skin==="default"?"auto":skin)};
+  }catch(e){return null;}
+}
+function mazeLink(){
+  const base=location.origin+location.pathname;
+  if(currentMode==="custom") return base+"#m="+currentSeed+"&c="+encodeConfig(currentConfig);
+  return base+"#m="+currentSeed;
+}
+function buildShareText(){
+  const r=lastResult; if(!r) return "";
+  const dot={gold:"🟡",silver:"⚪",bronze:"🟤",completed:"🟢"};
+  if(r.mode==="daily"){
+    const mon=(r.monsters&&r.monsters.length)?" vs "+r.monsters.map(k=>KIND_LABEL[k].toUpperCase()).join(" & "):"";
+    let s="Escape the Monster — Daily No. "+r.issue+"\n";
+    s += (r.won ? (dot[r.medal]||"🟢")+" "+r.medal.toUpperCase() : "🟥 CAPTURED")+mon;
+    s += "\nescapethe.monster";
+    return s;
+  }
+  let head=(r.mode==="custom")?"Escape the Monster — custom maze":"Escape the Monster — random maze";
+  const ev2=(r.events&&r.events.length)?" ["+r.events.map(e=>EVENT_TAG[e]).join(", ")+"]":"";
+  let s=head+ev2+"\nEscaped a "+r.size+" maze in "+fmtTime(r.secs)+(r.medal?" — "+r.medal.toUpperCase():"");
+  if(r.monsters&&r.monsters.length) s+="\nvs "+r.monsters.map(k=>KIND_LABEL[k]).join(" & ");
+  s+="\nTry this exact maze: "+mazeLink();
+  return s;
+}
+async function copyLink(){
+  const url=mazeLink();
+  try{ if(navigator.clipboard){ await navigator.clipboard.writeText(url); flash("Link copied"); return; } }catch(e){}
+  if(legacyCopy(url)){ flash("Link copied"); return; }
+  const box=document.getElementById("sharebox"); box.textContent=url; box.style.display="block";
+}
+function flash(msg){const f=document.getElementById("flash");f.textContent=msg;f.classList.add("on");setTimeout(()=>f.classList.remove("on"),1500);}
+function legacyCopy(text){try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand("copy");document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function roundRectPath(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function drawCardMonster(g,x,y,R,kind,C){
+  g.save();
+  g.fillStyle=C.mon; if(kind==="phantom") g.globalAlpha=0.55;
+  g.beginPath();
+  for(let i=0;i<=14;i++){ const a=(i/14)*Math.PI*2, rad=R*(0.80+0.20*Math.sin(a*3)); const px=x+Math.cos(a)*rad, py=y+Math.sin(a)*rad; i?g.lineTo(px,py):g.moveTo(px,py); }
+  g.closePath(); g.fill(); g.restore();
+  const pale=C.paper, dark=C.ink, ex=R*0.31, ey=y-R*0.16;
+  if(kind==="ogre"){
+    g.fillStyle=pale; g.beginPath(); g.arc(x,ey,R*0.37,0,7); g.fill();
+    g.fillStyle=dark; g.beginPath(); g.arc(x,ey,R*0.16,0,7); g.fill();
+  } else if(kind==="beast"){
+    g.fillStyle=pale;
+    g.beginPath(); g.ellipse(x-ex,ey,R*0.10,R*0.27,0,0,7); g.fill();
+    g.beginPath(); g.ellipse(x+ex,ey,R*0.10,R*0.27,0,0,7); g.fill();
+  } else if(kind==="phantom"){
+    g.strokeStyle=pale; g.lineWidth=Math.max(1.4,R*0.10); g.lineCap="round"; const sx=R*0.17;
+    for(const cc of [x-ex, x+ex]){ g.beginPath(); g.moveTo(cc-sx,ey-sx); g.lineTo(cc+sx,ey+sx); g.moveTo(cc+sx,ey-sx); g.lineTo(cc-sx,ey+sx); g.stroke(); }
+  } else {
+    g.fillStyle=pale;
+    g.beginPath(); g.arc(x-ex,ey,R*0.23,0,7); g.fill();
+    g.beginPath(); g.arc(x+ex,ey,R*0.23,0,7); g.fill();
+    g.fillStyle=dark;
+    g.beginPath(); g.arc(x-ex,ey+R*0.03,R*0.11,0,7); g.fill();
+    g.beginPath(); g.arc(x+ex,ey+R*0.03,R*0.11,0,7); g.fill();
+  }
+}
+function renderShareCard(){
+  const r=lastResult||{}; const W=760,H=620,S=2;
+  const cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
+  const g=cv.getContext("2d"); g.scale(S,S);
+  const C={paper:cssVar('--paper')||'#ece3cf',ink:cssVar('--ink')||'#1f1c17',soft:cssVar('--ink-soft')||'#5c5648',rule:cssVar('--rule')||'#cfc4a8',mon:cssVar('--monster')||'#a6342b',exit:cssVar('--exit')||'#3c6b4a',gold:cssVar('--gold')||'#c9a227',silver:cssVar('--silver')||'#9aa0a6',bronze:cssVar('--bronze')||'#a9743f'};
+  g.fillStyle=C.paper; g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(140,130,105,0.16)"; g.lineWidth=1;
+  for(let x=0;x<=W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<=H;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  g.strokeStyle=C.ink; g.lineWidth=3; g.strokeRect(18,18,W-36,H-36);
+  g.lineWidth=1; g.strokeRect(24,24,W-48,H-48);
+  const cxC=W/2; g.textAlign="center";
+  g.fillStyle=C.ink; g.font="37px 'Special Elite',monospace"; g.fillText("ESCAPE THE MONSTER",cxC,76);
+  g.font="15px 'Special Elite',monospace"; g.fillStyle=C.soft;
+  let sub;
+  if(r.mode==="daily"){ const d=currentDate?parseKey(currentDate):new Date(); const dn=["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()];
+    sub="DAILY · NO. "+String(r.issue||0).padStart(3,"0")+" · "+dn+" "+fmtDateShort(d).toUpperCase(); }
+  else sub=(r.mode==="custom"?"CUSTOM MAZE":"ARCADE MAZE");
+  g.fillText(sub,cxC,103);
+  g.strokeStyle=C.rule; g.lineWidth=2; g.beginPath(); g.moveTo(60,122); g.lineTo(W-60,122); g.stroke();
+  const won=r.won, stampCol=won?C.exit:C.mon, stampTxt=won?"ESCAPED":"CAPTURED";
+  g.save(); g.translate(cxC,196); g.rotate(-5*Math.PI/180);
+  g.globalAlpha=0.10; g.fillStyle=stampCol; roundRectPath(g,-188,-46,376,92,12); g.fill(); g.globalAlpha=1;
+  g.lineWidth=4; g.strokeStyle=stampCol; roundRectPath(g,-188,-46,376,92,12); g.stroke();
+  g.fillStyle=stampCol; g.font="46px 'Special Elite',monospace"; g.textBaseline="middle"; g.fillText(stampTxt,0,4); g.textBaseline="alphabetic";
+  g.restore();
+  let y=300;
+  if(r.mode==="daily"){
+    const R=20;
+    if(r.won){
+      const col=(r.medal==="completed")?C.soft:(C[r.medal]||C.gold);
+      g.fillStyle=col; g.beginPath(); g.arc(cxC,y,R,0,7); g.fill(); g.lineWidth=2; g.strokeStyle=C.ink; g.stroke();
+      g.fillStyle=C.ink; g.font="20px 'Special Elite',monospace"; g.fillText(String(r.medal||"").toUpperCase(),cxC,y+46);
+      g.font="15px 'Special Elite',monospace"; g.fillStyle=C.soft; g.fillText(r.secs!=null?("TIME "+fmtTime(r.secs)):"ESCAPED",cxC,y+68); y+=96;
+    } else {
+      g.strokeStyle=C.mon; g.lineWidth=3; g.beginPath(); g.arc(cxC,y,R,0,7); g.stroke();
+      g.beginPath(); g.moveTo(cxC-8,y-8); g.lineTo(cxC+8,y+8); g.moveTo(cxC+8,y-8); g.lineTo(cxC-8,y+8); g.stroke();
+      g.fillStyle=C.ink; g.font="16px 'Special Elite',monospace"; g.fillText("STILL CHASING IT",cxC,y+44); y+=80;
+    }
+  } else if(won){
+    const R=22, col=(r.medal==="completed")?C.soft:(C[r.medal]||C.gold);
+    g.fillStyle=col; g.beginPath(); g.arc(cxC,y,R,0,7); g.fill(); g.lineWidth=2.5; g.strokeStyle=C.ink; g.stroke();
+    g.fillStyle=C.ink; g.font="22px 'Special Elite',monospace"; g.fillText(String(r.medal||"").toUpperCase()+"   ·   "+fmtTime(r.secs),cxC,y+R+28); y+=R+54;
+  }
+  g.fillStyle=C.soft; g.font="15px 'Spline Sans',sans-serif";
+  g.fillText("DIFFICULTY "+diffDots(dailyDifficulty)+"    ·    "+(r.moves||0)+" MOVES    ·    "+(r.size||""),cxC,y); y+=32;
+  if(r.monsters&&r.monsters.length){
+    g.fillStyle=C.soft; g.font="13px 'Special Elite',monospace"; g.fillText(r.monsters.length>1?"THE HUNTERS":"THE HUNTER",cxC,y);
+    const ms=r.monsters, n=ms.length, sp=Math.min(150,540/n), sr=29, sy=y+38;
+    const x0=cxC-(n-1)*sp/2;
+    for(let i=0;i<n;i++){ const mx=x0+i*sp; drawCardMonster(g,mx,sy,sr,ms[i],C);
+      g.fillStyle=C.ink; g.font="13px 'Special Elite',monospace"; g.fillText(KIND_LABEL[ms[i]].replace(/^The /,"").toUpperCase(),mx,sy+sr+18); }
+    y=sy+sr+30;
+  }
+  const st=loadStats("daily"); if(r.mode==="daily"&&st.streak){ g.fillStyle=C.mon; g.font="15px 'Special Elite',monospace"; g.fillText("● "+st.streak+"-DAY STREAK",cxC,y); }
+  if(r.mode!=="daily"){ const link=mazeLink().replace(/^https?:\/\//,""); g.fillStyle=C.mon; let fs=15; g.font=fs+"px 'Special Elite',monospace";
+    while(g.measureText(link).width>W-90 && fs>9){ fs--; g.font=fs+"px 'Special Elite',monospace"; }
+    g.fillText(link,cxC,H-62); }
+  g.fillStyle=C.soft; g.font="15px 'Special Elite',monospace"; g.fillText("escapethe.monster",cxC,H-38);
+  return cv;
+}
+async function makeCardBlob(){
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const cv=renderShareCard();
+  return await new Promise(res=>{ try{ cv.toBlob(b=>res(b),"image/png"); }catch(e){ res(null);} });
+}
+function showShareOverlay(blob,text){
+  const ov=document.getElementById("shareOverlay"); if(!ov) return;
+  const img=document.getElementById("shareImg");
+  if(blob){ img.src=URL.createObjectURL(blob); img.style.display="block"; } else img.style.display="none";
+  document.getElementById("shareText").textContent=text;
+  ov.classList.add("open");
+}
+async function shareResult(){
+  if(!lastResult) return;
+  const r=lastResult;
+  if(r.mode==="daily"){                         // Wordle-style: copy the text result, no image card
+    const text=buildShareText();
+    try{ if(navigator.clipboard){ await navigator.clipboard.writeText(text); flash("Result copied"); return; } }catch(e){}
+    if(legacyCopy(text)){ flash("Result copied"); return; }
+    showShareOverlay(null,text); return;
+  }
+  // arcade / custom: share the IMAGE only — the exact-maze link is printed inside the card (use Copy link for the URL itself)
+  let blob=null; try{ blob=await makeCardBlob(); }catch(e){}
+  if(blob && navigator.canShare){
+    try{ const file=new File([blob],"escape-the-monster.png",{type:"image/png"});
+      if(navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; } }
+    catch(e){ if(e&&e.name==="AbortError") return; }
+  }
+  if(blob && navigator.clipboard && window.ClipboardItem){
+    try{ await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]); flash("Card copied — paste it anywhere"); return; }catch(e){}
+  }
+  showShareOverlay(blob, mazeLink());   // fallback: the image plus the link as text
+}
+
+/* ---- input ---- */
+const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+window.addEventListener("keydown",e=>{const m=KEYS[e.key];if(!m)return;e.preventDefault();tryMove(m[0],m[1]);});
+let tStartX=0,tStartY=0,tracking=false;
+canvas.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tStartX=t.clientX;tStartY=t.clientY;tracking=true;},{passive:true});
+canvas.addEventListener("touchmove",e=>{
+  e.preventDefault();
+  if(!tracking)return;
+  const t=e.changedTouches[0];
+  const step=Math.max(22, cell*0.9);              // one move per ~cell of travel
+  let dx=t.clientX-tStartX, dy=t.clientY-tStartY;
+  while(Math.abs(dx)>=step || Math.abs(dy)>=step){ // drag a path without lifting
+    if(Math.abs(dx)>Math.abs(dy)){ const s=dx>0?1:-1; tryMove(s,0); tStartX+=s*step; dx-=s*step; }
+    else { const s=dy>0?1:-1; tryMove(0,s); tStartY+=s*step; dy-=s*step; }
+  }
+},{passive:false});
+canvas.addEventListener("touchend",e=>{
+  if(!tracking)return;tracking=false;
+  const t=e.changedTouches[0];const dx=t.clientX-tStartX,dy=t.clientY-tStartY;
+  if(Math.abs(dx)<16&&Math.abs(dy)<16) return;     // a flick shorter than a cell still steps once
+  if(Math.abs(dx)>Math.abs(dy)) tryMove(dx>0?1:-1,0); else tryMove(0,dy>0?1:-1);
+},{passive:true});
+function holdBtn(sel,dc,dr){                                 // tap = one move; hold = repeat (smoother in corridors)
+  const b=document.querySelector(sel); if(!b) return;
+  let to=null, iv=null;
+  const stop=()=>{ if(to)clearTimeout(to); if(iv)clearInterval(iv); to=iv=null; };
+  b.addEventListener("pointerdown",e=>{ e.preventDefault(); tryMove(dc,dr);
+    to=setTimeout(()=>{ iv=setInterval(()=>tryMove(dc,dr),135); }, 320); });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,stop));
+}
+holdBtn(".dpad .up",0,-1);holdBtn(".dpad .down",0,1);holdBtn(".dpad .left",-1,0);holdBtn(".dpad .right",1,0);
+
+/* ---- wiring ---- */
+const verdict=document.getElementById("verdict");
+function setText(id,t){const e=document.getElementById(id); if(e) e.textContent=t;}
+document.getElementById("replay").onclick=()=>replayCurrent();
+document.getElementById("todayBtn").onclick=()=>{ setTab("daily"); };
+document.getElementById("random").onclick=()=>{ if(currentMode==="leisure") playLeisure(discoConfig()); else playRandom(); };
+document.getElementById("share").onclick=shareResult;
+document.getElementById("linkBtn").onclick=copyLink;
+(function(){const ov=document.getElementById("shareOverlay");
+  const close=document.getElementById("shareCloseBtn"); if(close) close.onclick=()=>ov.classList.remove("open");
+  if(ov) ov.addEventListener("click",e=>{ if(e.target===ov) ov.classList.remove("open"); });
+  const ct=document.getElementById("shareCopyText"); if(ct) ct.onclick=async()=>{ const t=document.getElementById("shareText").textContent; try{ if(navigator.clipboard){ await navigator.clipboard.writeText(t); flash("Text copied"); return; } }catch(e){} if(legacyCopy(t)) flash("Text copied"); };
+})();
+document.getElementById("archiveBtn").onclick=()=>toggleArchive();
+(function(){const b=document.getElementById("trailBtn"); if(b){ b.textContent="Trail: "+(showTrail?"on":"off"); b.onclick=()=>{ showTrail=!showTrail; try{rawSet("etm.trail",showTrail?"1":"0");}catch(e){} b.textContent="Trail: "+(showTrail?"on":"off"); draw(); }; }})();
+document.getElementById("archiveClose").onclick=()=>toggleArchive(false);
+/* ---- tab copy ---- */
+const TUTORIAL_HTML = `
+  <p>You've woken up in a monster's lair and need to find a way out! Locate a path to the <b style="color:var(--exit)">Escape</b> in the outer wall and slip out before the monster catches you.</p>
+  <h4>The four monsters</h4>
+  <div class="hunters">
+    <div class="hunter"><span class="pip"></span><div><b>The Beast</b> is a wanderer. It drifts toward you but often lurches off at random. <span style="color:var(--ink-soft)">(narrow slit eyes)</span></div></div>
+    <div class="hunter"><span class="pip"></span><div><b>The Goblin</b> is relentless and precise. It always takes the shortest path to you. <span style="color:var(--ink-soft)">(round eyes, fixed pupils)</span></div></div>
+    <div class="hunter"><span class="pip"></span><div><b>The Ogre</b> charges forward. It has a wind up delay, then lunges two squares at a time. <span style="color:var(--ink-soft)">(one cyclops eye)</span></div></div>
+    <div class="hunter"><span class="pip"></span><div><b>The Phantom</b> phases through walls. It will disregard existing paths in order to capture you. <span style="color:var(--ink-soft)">(x-shaped eyes)</span></div></div>
+  </div>
+  <h4>Tools (rare finds)</h4>
+  <p style="margin:6px 0">A <b style="color:var(--mask)">Mask</b> lets you slip past a monster once.</p>
+  <p style="margin:6px 0"><b style="color:var(--tnt)">TNT</b> blasts a 3×3 hole through the walls.</p>
+  <p style="margin:6px 0">The <b style="color:#9aa0a6">Shovel</b> digs a reusable <b>Tunnel</b>: two linked portals you hop between.</p>
+  <h4>Special rules</h4>
+  <p style="margin:6px 0">A <b>Trap exit</b> is a tempting second gap that locks the instant you touch it, giving the monster a chance to catch up.</p>
+  <p style="margin:6px 0">An <b>Infestation</b> is when more than one monster exists within the same maze.</p>
+  <p style="margin:6px 0"><b style="color:var(--treasure)">Treasure</b> offers an opportunity to make the most of your predicament. It must be grabbed before you escape.</p>
+  <p style="margin:6px 0"><b>Evershifting</b> walls rearrange the maze as you move, requiring extra attention and adaptation in order to survive.</p>
+  <p style="margin:6px 0">The <b>Torch</b> shrinks your sight to a small pool of light. Good luck finding your way out!</p>`;
+function renderCopy(tab){
+  const hint=document.getElementById("hint"), legend=document.getElementById("legend"), exp=document.getElementById("explainer");
+  if(!hint) return;
+  const move='Move with <kbd>↑↓←→</kbd> / <kbd>WASD</kbd> or d-pad / swipe on mobile';
+  if(tab==="leisure"){ exp.style.display="none"; hint.style.display="block"; legend.style.display="none";
+    hint.innerHTML='<b>DISCO · BOOGIE ·</b> Dance the night away to color every cell.';
+    return; }
+  if(tab==="tutorial"){ hint.style.display="none"; legend.style.display="none"; exp.style.display="block"; exp.innerHTML=TUTORIAL_HTML; return; }
+  exp.style.display="none"; hint.style.display="block"; legend.style.display="flex";
+  if(tab==="arcade")
+    hint.innerHTML='<b>ARCADE · RUN FOR YOUR LIFE ·</b> Infinite mazes to play but the monster never stops. Move with <kbd>↑↓←→</kbd> / <kbd>WASD</kbd> or d-pad / swipe on mobile to race against the clock and escape.';
+  else
+    hint.innerHTML='<b>DAILY · STALK ·</b> One maze each day and the monster only steps when you step. Move with <kbd>↑↓←→</kbd> / <kbd>WASD</kbd> or d-pad / swipe on mobile to get out in as few moves as possible.';
+}
+/* ---- install / add to home screen ---- */
+function drawAppIcon(s){
+  const c=document.createElement("canvas"); c.width=c.height=s; const g=c.getContext("2d");
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+  g.fillStyle="#e9e0cc"; rr(0,0,s,s,s*0.22); g.fill();                       // paper tile
+  const R=0.37*s, cx=s/2, cy=s/2, cell=R/0.32;
+  g.save(); g.shadowColor="rgba(166,52,43,0.45)"; g.shadowBlur=s*0.045;       // soft monster glow
+  g.fillStyle="#a6342b"; g.beginPath();                                      // body: same wobble as the in-game monster
+  for(let i=0;i<=14;i++){ const a=i/14*Math.PI*2, rad=R*(0.80+0.20*Math.sin(a*3+Math.PI)), x=cx+Math.cos(a)*rad, y=cy+Math.sin(a)*rad; i?g.lineTo(x,y):g.moveTo(x,y); }
+  g.closePath(); g.fill(); g.restore();
+  const ex=0.10*cell, ey=cy-0.05*cell, er=0.075*cell, pr=0.038*cell;
+  g.fillStyle="#ece5d6"; g.beginPath(); g.arc(cx-ex,ey,er,0,7); g.fill(); g.beginPath(); g.arc(cx+ex,ey,er,0,7); g.fill();   // eyes
+  g.fillStyle="#1c1914"; g.beginPath(); g.arc(cx-ex,ey+0.012*cell,pr,0,7); g.fill(); g.beginPath(); g.arc(cx+ex,ey+0.012*cell,pr,0,7); g.fill();   // pupils
+  return c.toDataURL("image/png");
+}
+function setupPWA(){
+  try{
+    const ic192=drawAppIcon(192), ic512=drawAppIcon(512), ic180=drawAppIcon(180);
+    const set=(rel,href,type)=>{ let l=document.querySelector('link[rel="'+rel+'"]'); if(!l){l=document.createElement("link");l.rel=rel;document.head.appendChild(l);} if(type)l.type=type; l.href=href; };
+    set("apple-touch-icon",ic180); set("icon",ic192,"image/png");
+    const manifest={name:"Escape the Monster",short_name:"Escape",start_url:".",scope:".",display:"standalone",orientation:"portrait",background_color:"#e9e0cc",theme_color:"#e9e0cc",
+      icons:[{src:ic192,sizes:"192x192",type:"image/png"},{src:ic512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+    set("manifest", URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"})));
+  }catch(e){}
+}
+let deferredInstall=null;
+function isStandalone(){ try{ return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches) || (typeof navigator!=="undefined"&&navigator.standalone===true); }catch(e){ return false; } }
+function isIOS(){ try{ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }catch(e){ return false; } }
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredInstall=e; initInstallButton(); });
+function initInstallButton(){
+  const b=document.getElementById("installBtn"); if(!b) return;
+  const coarse = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+  if(isStandalone() || !(coarse || deferredInstall)){ b.style.display="none"; return; }
+  b.style.display="inline-block";
+  b.onclick=async()=>{
+    // Android/desktop Chrome: native one-tap install. iOS (no install API): how-to popup.
+    if(deferredInstall){ deferredInstall.prompt(); try{await deferredInstall.userChoice;}catch(e){} deferredInstall=null; b.style.display="none"; return; }
+    openA2HS();
+  };
+}
+function openA2HS(){
+  const m=document.getElementById("a2hsModal"); if(!m) return;
+  const ic=document.getElementById("a2hsIcon"); if(ic) ic.innerHTML=drawA2HSIcon();
+  const share='<span class="shareGlyph"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a6342b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>';
+  document.getElementById("a2hsBody").innerHTML = isIOS()
+    ? 'Tap the Share button '+share+' at the bottom of Safari, then choose <b>“Add to Home Screen.”</b>'
+    : 'Open your browser menu (⋮), then choose <b>“Add to Home Screen”</b> or <b>“Install app.”</b>';
+  m.classList.add("open");
+}
+function drawA2HSIcon(){ try{ return '<img src="'+drawAppIcon(108)+'" width="54" height="54" alt="" style="border-radius:12px">'; }catch(e){ return ""; } }
+(function(){
+  const m=document.getElementById("a2hsModal"); if(!m) return;
+  const close=()=>m.classList.remove("open");
+  const x=document.getElementById("a2hsClose"); if(x) x.onclick=close;
+  m.addEventListener("click",e=>{ if(e.target===m) close(); });
+})();
+function leisureDefaults(){ return {size:15, flags:{}, kind:"none", items:{}}; }
+function discoSize(){ const r=Math.random(); return r<0.62?10+Math.floor(Math.random()*3) : r<0.86?13+Math.floor(Math.random()*3) : 16+Math.floor(Math.random()*4); }   // skew heavily small (Options still allows big)
+function discoConfig(){ return {size:discoSize(), flags:{}, kind:"none", items:{}}; }
+function openCustomPanel(forMode){
+  customFor=forMode;
+  const leis=(forMode==="leisure");
+  const dsp=(id,on)=>{ const e=document.getElementById(id); if(e) e.style.display = on?"":"none"; };
+  dsp("presetRow", !leis); dsp("monsterRow", !leis); dsp("advancedRow", !leis); dsp("cPlay", !leis); dsp("cPaint", leis);
+  toggleCustom(true); updateCustomDiff();
+}
+function setTab(tab){
+  currentTab=tab;
+  toggleCustom(false);
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab===tab));
+  renderCopy(tab);
+  if(tab==="daily") playDaily();
+  else if(tab==="arcade") playRandom();
+  else if(tab==="leisure") playLeisure(discoConfig());
+  else if(tab==="tutorial") playTutorial();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+document.getElementById("archiveList").addEventListener("click",e=>{
+  const b=e.target.closest(".arow"); if(!b) return;
+  playArchive(b.dataset.date);
+  toggleArchive(false); canvas.scrollIntoView({behavior:"smooth",block:"center"});
+});
+window.addEventListener("resize",fitCanvas);
+window.addEventListener("orientationchange",()=>setTimeout(fitCanvas,200));
+
+/* ---- custom maze panel ---- */
+function toggleCustom(show){
+  const el=document.getElementById("custom");
+  const open=(show==null)?!el.classList.contains("open"):show;
+  el.classList.toggle("open",open);
+}
+function readCustomConfig(){
+  const size=Math.max(10,Math.min(24,parseInt(document.getElementById("cSize").value,10)||15));
+  const flags=emptyFlags();
+  ["trap","infestation","treasure","shift","torch"].forEach(f=>{ const cb=document.getElementById("c_"+f); if(cb&&cb.checked) flags[f]=true; });
+  const items={mask:false,tnt:false,shovel:false};
+  ["mask","shovel","tnt"].forEach(f=>{ const cb=document.getElementById("c_"+f); if(cb&&cb.checked) items[f]=true; });
+  const kind=document.getElementById("cKind").value;
+  const skinEl=document.getElementById("cSkin"); const skin=skinEl?skinEl.value:"auto";
+  return {size, flags, kind, items, skin};
+}
+function configDifficulty(c){
+  const monsterCount=1+(c.flags.infestation?1:0);
+  const cols=Math.max(c.size,Math.min(40,Math.round(c.size*ASPECT)));
+  return difficultyOf({size:Math.round((cols+c.size)/2), kind:(c.kind==="auto"?"goblin":c.kind), monsterCount, events:c.flags, speedScale:1.0, items:c.items});
+}
+function updateCustomDiff(){
+  const d=configDifficulty(readCustomConfig());
+  document.getElementById("cDiff").textContent=diffDots(d)+"  "+d;
+}
+// build a custom config that lands in a target difficulty band (sampled, then picked closest)
+function genConfigForTier(tier){
+  const band={easy:[6,14], medium:[18,28], hard:[32,42], brutal:[48,70]}[tier]||[18,28];
+  const mid=(band[0]+band[1])/2;
+  const sizes={easy:[10,11,12], medium:[13,14,15], hard:[16,18,19], brutal:[20,21,22]}[tier];
+  const kinds={easy:["beast","goblin"], medium:["goblin","ogre"], hard:["ogre","phantom"], brutal:["phantom","ogre"]}[tier];
+  const evPool=["trap","infestation","treasure","shift","torch"];
+  let best=null, bestErr=1e9;
+  for(let t=0;t<260;t++){
+    const flags=emptyFlags();
+    const nEv = tier==="easy"?0 : tier==="medium"?(Math.random()<0.6?1:0) : tier==="hard"?(Math.random()<0.7?1+(Math.random()<0.3?1:0):1) : 1+(Math.random()<0.7?1:0)+(Math.random()<0.4?1:0);
+    for(let i=0;i<nEv;i++){ const e=evPool[Math.floor(Math.random()*evPool.length)]; flags[e]=true; }
+    const cfg={size:sizes[Math.floor(Math.random()*sizes.length)], flags, kind:kinds[Math.floor(Math.random()*kinds.length)], items:{mask:false,shovel:false,tnt:false}};
+    const d=configDifficulty(cfg); const err=Math.abs(d-mid);
+    if(d>=band[0]&&d<=band[1]) { best=cfg; break; }
+    if(err<bestErr){ bestErr=err; best=cfg; }
+  }
+  // add items AFTER targeting — they're pure help, so easy/medium get more of them
+  const pool=["mask","shovel","tnt"];
+  const itemChance={easy:0.9, medium:0.65, hard:0.3, brutal:0.12}[tier];
+  if(Math.random()<itemChance){
+    best.items[pool[Math.floor(Math.random()*3)]]=true;
+    const secondChance={easy:0.55, medium:0.3, hard:0.1, brutal:0}[tier];
+    if(Math.random()<secondChance) best.items[pool[Math.floor(Math.random()*3)]]=true;   // a second relief item
+  }
+  return best;
+}
+function applyConfigToPanel(c){
+  document.getElementById("cSize").value=c.size; document.getElementById("cSizeVal").textContent=Math.round(c.size*ASPECT)+"×"+c.size;
+  ["trap","infestation","treasure","shift","torch"].forEach(f=>{const cb=document.getElementById("c_"+f); if(cb)cb.checked=!!c.flags[f];});
+  ["mask","shovel","tnt"].forEach(f=>{const cb=document.getElementById("c_"+f); if(cb)cb.checked=!!(c.items&&c.items[f]);});
+  document.getElementById("cKind").value=c.kind||"auto";
+  updateCustomDiff();
+}
+document.getElementById("customBtn").onclick=()=>{ const el=document.getElementById("custom"); if(el.classList.contains("open")) toggleCustom(false); else openCustomPanel(currentMode==="leisure"?"leisure":"escape"); };
+document.getElementById("cPlay").onclick=()=>{ toggleCustom(false); playCustom(readCustomConfig()); };
+document.getElementById("cPaint").onclick=()=>{ toggleCustom(false); playLeisure(readCustomConfig()); };
+document.getElementById("cSize").addEventListener("input",e=>{ const rows=parseInt(e.target.value,10)||15; document.getElementById("cSizeVal").textContent=Math.round(rows*ASPECT)+"×"+rows; updateCustomDiff(); });
+["c_trap","c_infestation","c_treasure","c_shift","c_torch","c_mask","c_shovel","c_tnt","cKind"].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener("change",updateCustomDiff); });
+document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{ const c=genConfigForTier(b.dataset.tier); if(c){ applyConfigToPanel(c); toggleCustom(false); playCustom(c); } }));
+
+/* ---- seasonal / event backgrounds (cosmetic, by real-world date) ---- */
+function applyTheme(){
+  const d=new Date(), mo=d.getMonth()+1, day=d.getDate();
+  const set=(o)=>{ for(const k in o) document.documentElement.style.setProperty(k,o[k]); };
+  let name="";
+  // holiday overlays first
+  if(mo===10 && day>=24){ name="Halloween"; set({"--paper":"#d9cdb0","--rule":"#b6a6c4","--monster":"#9c2b1f"}); }
+  else if(mo===12 && day>=20 && day<=26){ name="Wintertide"; set({"--paper":"#e6e6df","--rule":"#9fb6c4"}); }
+  else if((mo===12&&day===31)||(mo===1&&day===1)){ name="New Year"; set({"--paper":"#ece3cb","--rule":"#c4b487"}); }
+  else if(mo===2 && (day===13||day===14)){ name="Valentine's"; set({"--paper":"#ecdcd6","--rule":"#cf9aa8"}); }
+  else { // ambient season
+    if(mo===12||mo<=2){ name="Winter"; set({"--paper":"#e7e6dc","--rule":"#a9bcc8"}); }
+    else if(mo<=5){ name="Spring"; set({"--paper":"#e9e7d4","--rule":"#a7c0a8"}); }
+    else if(mo<=8){ name="Summer"; set({"--paper":"#ece2c6","--rule":"#b6c2a0"}); }
+    else { name="Autumn"; set({"--paper":"#e9ddc2","--rule":"#c2ab8a"}); }
+  }
+  const sk=document.getElementById("seasonTag"); if(sk) sk.textContent=name;
+}
+
+applyTheme();
+
+function loop(){ if(state==="playing" && threat<=4) draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+/* ---- launch: honor a shared maze link, else today's Basic daily ---- */
+function bootFromURL(){
+  const h=location.hash||"";
+  const mm=h.match(/m=(\d+)/), cm=h.match(/c=([0-9\-]+)/);
+  if(mm){
+    currentTab="arcade"; document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab==="arcade"));
+    const seed=parseInt(mm[1],10);
+    if(cm){ const cfg=decodeConfig(cm[1]); if(cfg){ startGame("custom",null,seed,null,cfg); return true; } }
+    startGame("random",null,seed); return true;
+  }
+  return false;
+}
+renderStats();
+setupPWA(); initInstallButton();
+if(!bootFromURL()) playDaily();
+renderCopy(currentTab);
+</script>
+</body>
+</html>
